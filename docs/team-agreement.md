@@ -40,16 +40,16 @@ first task: reserve a seat at an event.
 
 </td></tr></table>
 
-| Role | Member | Works in a pair with |
-| --- | --- | --- |
-| Releases and repository | TODO: Elias De Ruyver | 
-| Content model and data | TODO: Delphine Vlaminck | 
-| The informational task | TODO: Michiel De Meyer | 
-| The transactional task | TODO: Brendan Vanhecke | 
-| Design and accessibility | TODO: Yarne De Wachter | 
-| Research and testing | TODO: Sam Archie | 
+| Role | Member |
+| --- | --- | 
+| Releases and repository | Elias  | 
+| Content model and data | Delphine  | 
+| The informational task | Michiel  | 
+| The transactional task | Brendan | 
+| Design and accessibility | Yarne  | 
+| Research and testing | Sam  | 
 
-- **How we share the roles:** TODO: "As the course's default for our team size", or how you do it differently, and why
+- **How we share the roles:** Everyone said what role they would prefer and based on that we decided
 
 ## How we communicate
 
@@ -64,10 +64,10 @@ chat.
 
 </td></tr></table>
 
-- **Where we talk:** TODO: a chat, a call, in person
-- **How quickly we answer a teammate:** TODO:
-- **When and how long we meet:** TODO:
-- **Where we write down what we agreed:** TODO:
+- **Where we talk:** We use one Discord channel for everything about the project
+- **How quickly we answer a teammate:** As soon as a teammate sees the message
+- **When and how long we meet:** We meet for 2 hours on friday
+- **Where we write down what we agreed:** In our pinned Discord channel
 
 ## How we decide
 
@@ -81,10 +81,10 @@ team. If we cannot agree in one meeting, the role holder decides and writes a de
 
 </td></tr></table>
 
-- **What a role holder decides alone:** TODO:
-- **What needs the pair:** TODO:
-- **What needs the whole team:** TODO:
-- **How we settle a disagreement, and when we write a decision record:** TODO:
+- **What a role holder decides alone:** Inside a role, the role holder decides and tells the team
+- **What needs the pair:** A change to the content model needs the content-model pair.
+- **What needs the whole team:** A change to a user task's steps, or to the brief, needs the whole team
+- **How we settle a disagreement, and when we write a decision record:** We talk about it with every teammember and find a sollution
 
 ## When a pull request is done
 
@@ -109,8 +109,6 @@ The author of a pull request merges it when all of this is true:
 
 We ask a teammate for a review when the author is not sure of a change.
 
-TODO: keep this list or change it, add your own rules, then delete this line.
-
 ## The AI note
 
 <table width="100%"><tr></tr><tr><td>
@@ -129,7 +127,7 @@ Every pull request has the section *AI note: what I asked AI, and what I checked
 heading. The note is one or two lines and has two parts: *What I asked AI* and *What I checked*. When
 no AI tool was used, the note says "No AI used".
 
-- **How we check what an AI tool wrote before we use it:** TODO:
+- **How we check what an AI tool wrote before we use it:** We check it in the preview and let a teammate review it
 
 ## When someone stops contributing
 
@@ -145,9 +143,9 @@ and update this agreement.
 
 </td></tr></table>
 
-- **What counts as stopping for us:** TODO: for example no answer for a number of days, or a task left open after its date
-- **What the pair does first:** TODO:
-- **What the whole team does next:** TODO: with a new task and a date
+- **What counts as stopping for us:** A user stops responding and contributing
+- **What the pair does first:** We try to contact them directly
+- **What the whole team does next:** If a task is still open after its date, we agree a new date 
 - **How we record what happened:** We change this agreement when we share the roles or the work again.
 
 ## Agreed by
@@ -164,7 +162,9 @@ member. Update the agreement when a member leaves or joins, or when the roles ch
 
 | Member | Date |
 | --- | --- |
-| TODO: name | TODO: date |
-| TODO: name | TODO: date |
-| TODO: name | TODO: date |
-| TODO: name | TODO: date |
+| Elias | 27/11/2026 |
+| Delphine | 27/11/2026 |
+| Michiel | 27/11/2026 |
+| Brendan | 27/11/2026 |
+| Yarne | 27/11/2026 |
+| Sam | 27/11/2026 |
