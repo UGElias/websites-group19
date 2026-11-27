@@ -42,12 +42,12 @@ first task: reserve a seat at an event.
 
 | Role | Member | Works in a pair with |
 | --- | --- | --- |
-| Releases and repository | TODO: name | TODO: name |
-| Content model and data | TODO: name | TODO: name |
-| The informational task | TODO: name | TODO: name |
-| The transactional task | TODO: name | TODO: name |
-| Design and accessibility | TODO: name | TODO: name |
-| Research and testing | TODO: name | TODO: name |
+| Releases and repository | TODO: Elias De Ruyver | 
+| Content model and data | TODO: Delphine Vlaminck | 
+| The informational task | TODO: Michiel De Meyer | 
+| The transactional task | TODO: Brendan Vanhecke | 
+| Design and accessibility | TODO: Yarne De Wachter | 
+| Research and testing | TODO: Sam Archie | 
 
 - **How we share the roles:** TODO: "As the course's default for our team size", or how you do it differently, and why
 
