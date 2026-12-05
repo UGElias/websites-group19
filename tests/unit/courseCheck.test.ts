@@ -111,7 +111,7 @@ describe('containsToken', () => {
 
   it('finds a team code only as a whole token too', () => {
     expect(containsToken('Team T29-7G6N, test booking', 'T29-7G6N')).toBe(true)
-    expect(containsToken('© 2026 Campus Cycle · t29-7g6n', 'T29-7G6N')).toBe(true)
+    expect(containsToken('© 2026 SoundGate · t29-7g6n', 'T29-7G6N')).toBe(true)
     expect(containsToken('T29-7G6N', 'T29-7G6N')).toBe(true)
     expect(containsToken('Team T29-7G6NX', 'T29-7G6N')).toBe(false)
     expect(containsToken('Team XT29-7G6N', 'T29-7G6N')).toBe(false)

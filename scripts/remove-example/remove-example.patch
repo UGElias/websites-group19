@@ -1140,9 +1140,9 @@ index 65a368c..a7a0d3c 100644
 +// `as const` makes every value here fixed: TypeScript then knows, for example, that the clinic's day is
 +// exactly 'Saturday', not just "some text", and warns about a typo anywhere it is used.
  
- // The site's name: in the header, the footer and every browser tab ("<Page> · Campus Cycle", from
+ // The site's name: in the header, the footer and every browser tab ("<Page> · SoundGate", from
  // SITE_TITLE below). Change it here, once.
- export const SITE_NAME = 'Campus Cycle'
+ export const SITE_NAME = 'SoundGate'
  
  // The browser tab's title. The home page shows the name alone; every other page gives only its own part
 -// (such as "Workshops") and Next.js adds " · " and the name after it, so a tab or a bookmark says both
@@ -1356,7 +1356,7 @@ index 6ccdee5..2291a20 100644
 --- a/src/seed/seed.ts
 +++ b/src/seed/seed.ts
 @@ -1,5 +1,5 @@
- // The seed: puts the Campus Cycle example content into a new site's database, so the site has real
+ // The seed: puts the SoundGate example content into a new site's database, so the site has real
 -// workshops, topics, prices, pages and images to show from its very first day.
 +// pages and images to show from its very first day.
  //
@@ -1493,30 +1493,30 @@ index 6ccdee5..2291a20 100644
 -
  export const PAGES = [
    {
-     title: 'Campus Cycle',
+     title: 'SoundGate',
      slug: 'home',
 -    // No word about the clinic here: it is not in the seed, and until you add it the home page says
 -    // "The repair clinic opens soon".
 +    // No word about the clinic's times here: it is not in the seed, and until you add it the home page
 +    // says "The repair clinic opens soon".
      intro:
--      'Campus Cycle is the bicycle repair service at the college. Learn to look after your own bicycle in a short maintenance workshop.',
+-      'SoundGate is the bicycle repair service at the college. Learn to look after your own bicycle in a short maintenance workshop.',
 -    // No body: everything else on the home page comes from its own record: the workshops, the clinic,
 -    // and the pricing rule from the Site facts global.
-+      'Campus Cycle is the bicycle repair service at the college. Bring your bicycle for a check or a repair.',
++      'SoundGate is the bicycle repair service at the college. Bring your bicycle for a check or a repair.',
 +    // No body: everything else on the home page comes from its own record: the clinic, and the pricing
 +    // rule from the Site facts global.
    },
    {
-     title: 'About Campus Cycle',
+     title: 'About SoundGate',
      slug: 'about',
 -    intro: 'Who we are, how the workshops work and where to find us.',
 +    intro: 'Who we are, what we do and where to find us.',
      body: richText([
        {
          paragraph:
--          'Campus Cycle is a fictional bicycle repair service at a college. Two staff members run it. It also offers short maintenance workshops.',
-+          'Campus Cycle is a fictional bicycle repair service at a college. Two staff members run it.',
+-          'SoundGate is a fictional bicycle repair service at a college. Two staff members run it. It also offers short maintenance workshops.',
++          'SoundGate is a fictional bicycle repair service at a college. Two staff members run it.',
        },
 -      { heading: 'The workshops' },
 -      // No numbers here: each workshop's own page shows its facts from its record.
@@ -2641,9 +2641,9 @@ index af1319b..a0f293b 100644
  // These tests delete every user and every example record: never on a real database.
  refuseUnlessThrowAwayTestDatabase()
  
--// This file tests the seed of the Campus Cycle example, with its workshops, topics and repairs. A copy
+-// This file tests the seed of the SoundGate example, with its workshops, topics and repairs. A copy
 -// without them (npm run remove-example) has a smaller seed, and these tests stand aside
--// (tests/setup/example.ts). The fact sheet's own test runs only while the site is still Campus Cycle.
+-// (tests/setup/example.ts). The fact sheet's own test runs only while the site is still SoundGate.
 -const describeExample = describe.runIf(EXAMPLE.workshops && EXAMPLE.repairs)
  
  // Children before parents: the database refuses to delete a parent that still has linked records.
@@ -2683,12 +2683,12 @@ index af1319b..a0f293b 100644
    return found.docs[0]
  }
  
--describeExample('the Campus Cycle seed', () => {
-+describe('the Campus Cycle seed', () => {
+-describeExample('the SoundGate seed', () => {
++describe('the SoundGate seed', () => {
    beforeEach(resetAll)
    afterAll(resetAll)
  
-@@ -98,93 +94,17 @@ describeExample('the Campus Cycle seed', () => {
+@@ -98,93 +94,17 @@ describeExample('the SoundGate seed', () => {
      expect(await seed(p)).toEqual({ created: 0, skipped: ALL_RECORDS })
      const counts: Record<string, number> = {}
      // One after the other: the in-memory test database serves one query at a time.
@@ -2786,7 +2786,7 @@ index af1319b..a0f293b 100644
      for (const filename of ['workshop-tools.jpg', 'clinic-tools.jpg']) {
        const media = await p.find({ collection: 'media', where: { filename: { equals: filename } } })
        expect(media.docs, filename).toHaveLength(1)
-@@ -209,10 +129,10 @@ describeExample('the Campus Cycle seed', () => {
+@@ -209,10 +129,10 @@ describeExample('the SoundGate seed', () => {
      const about = html((await bySlug(p, 'pages', 'about')).body)
      expect(about).toContain('<h2>Photo credits</h2>')
      // Three of the licences (CC BY-SA) require that the photographer and the licence are named.
@@ -2799,7 +2799,7 @@ index af1319b..a0f293b 100644
      // "Where to find us" sends the reader to the Contact page, which shows the place.
      expect(about).toContain('<a href="/contact">Contact page</a>')
      // The home page has no text of its own below the intro: everything else on it comes from records.
-@@ -223,55 +143,24 @@ describeExample('the Campus Cycle seed', () => {
+@@ -223,55 +143,24 @@ describeExample('the SoundGate seed', () => {
    it('never overwrites a record an editor has changed', async () => {
      const p = await getTestPayload()
      await seed(p)
@@ -2817,7 +2817,7 @@ index af1319b..a0f293b 100644
  })
  
 -describe.runIf(EXAMPLE.workshops && EXAMPLE.repairs && EXAMPLE.campusCycle)('the seeded content agrees with the fact sheet', () => {
-+// The fact sheet is Campus Cycle's: a renamed site (the recipes' R1) has facts of its own.
++// The fact sheet is SoundGate's: a renamed site (the recipes' R1) has facts of its own.
 +describe.runIf(EXAMPLE.campusCycle)('the seeded content agrees with the fact sheet', () => {
    beforeEach(resetAll)
    afterAll(resetAll)

@@ -1,4 +1,4 @@
-// npm run remove-example: takes the parts of the Campus Cycle example out that a team does not keep,
+// npm run remove-example: takes the parts of the SoundGate example out that a team does not keep,
 // so the team starts its own content model from a clean, working site.
 //
 // WHAT GOES (always the same, nothing to choose):

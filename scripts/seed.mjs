@@ -1,4 +1,4 @@
-// Runs a seed (src/seed/run.ts): the first editor account, and the Campus Cycle example content the
+// Runs a seed (src/seed/run.ts): the first editor account, and the SoundGate example content the
 // first time. Then prints SEED_VERIFIED as its very last line. Used by the Vercel build
 // (scripts/build.mjs, production only) and by `npm run seed` (scripts/guard.mjs). Start it as
 // `node --import tsx scripts/seed.mjs`, or with `--again` to add back example records that were

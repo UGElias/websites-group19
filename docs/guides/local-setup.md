@@ -153,7 +153,7 @@ MIGRATIONS: verified committed migrations
 ```
 
 **`npm run seed`** creates your local admin account (from `FIRST_ADMIN_EMAIL` and
-`FIRST_ADMIN_PASSWORD`) and adds the Campus Cycle example content. **You should see** at the end:
+`FIRST_ADMIN_PASSWORD`) and adds the SoundGate example content. **You should see** at the end:
 
 ```text
 SEED: created …, kept 0

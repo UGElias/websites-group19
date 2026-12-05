@@ -1,6 +1,6 @@
-# Campus Cycle: the course starter
+# SoundGate: the course starter
 
-Campus Cycle is a small, complete website for a made-up bicycle repair service at a college. It is
+SoundGate is a small, complete website for a made-up bicycle repair service at a college. It is
 the starter of the course "Building better websites": you make your own copy, put it online, and
 learn by changing it. Later you can turn your copy into a site about your own topic.
 

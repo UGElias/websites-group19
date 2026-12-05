@@ -102,7 +102,7 @@ Nothing was changed. Undo your change to that file (`git restore <file>`), or st
 In `src/components/site/Footer.tsx`, replace the last line of text (inside the last `<p>`):
 
 ```tsx
-          Campus Cycle is a fictional example site for the course Building better websites.
+          SoundGate is a fictional example site for the course Building better websites.
 ```
 
 with this line, with your own team code:
@@ -120,7 +120,7 @@ with this line, with your own team code:
 ## R1. Rename the site
 
 1. **The name, everywhere at once.** In VS Code: **Edit** → **Replace in Files** (Ctrl+Shift+H). Search
-   `Campus Cycle`, replace with your site's name (`Riverside Voices`), **files to include:** `src`,
+   `SoundGate`, replace with your site's name (`Riverside Voices`), **files to include:** `src`,
    with **Match Case** on. Then **Replace All**.
 2. **What is left.** In the terminal:
 
@@ -139,7 +139,7 @@ with this line, with your own team code:
 
    and, in the comment in `src/seed/richText.ts`, the example's place (`'Workshop B, Student Centre.'`).
    Run the command again. **You should see:**
-   `Leftovers: none. Your site no longer uses the Campus Cycle example.`
+   `Leftovers: none. Your site no longer uses the SoundGate example.`
 3. **The words about bicycles.** These describe the example; give them your own words:
    - `src/components/site/Hero.tsx`: the tagline on the line under the W4 comment, for example
      `const TAGLINE = 'Practice rooms for choirs · a site by team 29'` (type no apostrophe in it);
@@ -154,7 +154,7 @@ with this line, with your own team code:
    `npm run seed`.
 
 **You should see:** your name in the header, the footer and the browser tab, and your tagline on the
-home page. The site now has its own name, so the starter's tests of the Campus Cycle example and of
+home page. The site now has its own name, so the starter's tests of the SoundGate example and of
 the starter itself (`tests/unit`, `tests/integration`) stop running, on your laptop and in CI. The
 tests in `tests/site` hold for any site and keep running; put a test of your own there. With the
 leftovers check at none, a team can switch on CI's leftovers job (the variable

@@ -1,6 +1,6 @@
 # UX decisions: why the starter looks and works the way it does
 
-Campus Cycle follows the UX rules the course teaches. This guide shows the most important design
+SoundGate follows the UX rules the course teaches. This guide shows the most important design
 choices. For each one:
 
 - **the state:** a screenshot of what a user sees (taken at a phone's width, 390 px);

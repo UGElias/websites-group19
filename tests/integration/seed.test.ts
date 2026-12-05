@@ -37,7 +37,7 @@ async function resetAll() {
   emptyUploadFolder(await getTestPayload())
 }
 
-// The facts, copied by hand from the Campus Cycle fact sheet (the course's CAMPUS-CYCLE-FACTS.md), and
+// The facts, copied by hand from the SoundGate fact sheet (the course's CAMPUS-CYCLE-FACTS.md), and
 // on purpose NOT imported from src/content/campus-cycle.ts: if that file drifts from the fact sheet,
 // the seeded site drifts with it, and only an independent copy notices.
 const FACT_SHEET = {
@@ -84,7 +84,7 @@ async function bySlug<T extends 'pages'>(p: Payload, collection: T, slug: string
   return found.docs[0]
 }
 
-describe('the Campus Cycle seed', () => {
+describe('the SoundGate seed', () => {
   beforeEach(resetAll)
   afterAll(resetAll)
 
@@ -153,7 +153,7 @@ describe('the Campus Cycle seed', () => {
   })
 })
 
-// The fact sheet is Campus Cycle's: a renamed site (the recipes' R1) has facts of its own.
+// The fact sheet is SoundGate's: a renamed site (the recipes' R1) has facts of its own.
 describe.runIf(EXAMPLE.campusCycle)('the seeded content agrees with the fact sheet', () => {
   beforeEach(resetAll)
   afterAll(resetAll)
