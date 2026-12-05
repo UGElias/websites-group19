@@ -44,5 +44,8 @@ is saved.
 
 | Id | Requirement | Serves | Check | Result |
 | --- | --- | --- | --- | --- |
-| R1 | TODO: who can do what, under which condition | TODO: the task or the need behind it | TODO: on the live site, what someone does, and what they must see | TODO: "passed" with the date you checked, or "not yet" with what is missing |
-| R2 | TODO: | TODO: | TODO: | TODO: |
+| R1 | A user can book a place in one of the festivals slots, with a name and an e-mail address, and sees a confirmation that says the booking is saved.| Booking a slot in a festival and checks if its not sold out| On Soundgates live website, book a slot for a festival. Confirmation says the booking is saved, and the staff member sees it on the admins page | Not yet |
+| R2 |A slot with no places left cannot be booked, and the page says which slots still have room.|  the staff’s need to know how many people are coming, so that no festival gets overbooked |  on Soundgates page, book all slots of the 15:30 festival, then try  booking for it. The booking is refused with a clear message, no booking is saved, and the page names the slots that still have room. | Not yet |
+| R3 |Before booking, a user can find what a ticket to a festival costs | finding a price |  a person who has not seen the site starts on the home page and finds the prices without help. | Not yet |
+| R4 | Before arriving, a user can see what to bring to a festival | A person knows what to bring so he/she has a good experience | A staff member opens the live site and sees what to bring on the website| Not yet |
+| R5 | A user can complete a booking with the keyboard alone, always seeing which field or button they are on (the focus), and every form field has a visible label. | booking a slot; the same need as R1. | on Soundgates page, book a slot using only the keyboard: you can always see which field or button you are on, and every field shows its label next to it, also after you have typed in it. | Not yet |
