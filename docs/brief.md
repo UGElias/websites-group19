@@ -30,10 +30,7 @@ made-up city library. It runs author talks, a reading group and story hours for 
 
 </td></tr></table>
 
-- **The promise:** TODO: [Your service] helps [who] to [do what], so that [what the organisation gets].
-- **Who runs it:** TODO:
-- **What it offers:** TODO:
-- **Real or made up:** TODO:
+Soundgate brings together all kinds of festivals in Belgium on one, user-friendly website, complete with direct ticket sales. Whether you’re a fan of rock music or looking for a local jazz festival, Soundgate makes discovering and booking festivals simple and accessible for all ages. Soundgate is a made-up website with made-up festivals!
 
 ## Its users
 
@@ -53,17 +50,17 @@ count them at two events.
 
 | Kind of user | What they come to do | What they have when it is done |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| A festival vistitor browses the website to look for a festival that interests him/her. | The person buys a ticket and now has a confirmed ticket with the location. |  a confirmed ticket with the location. |
+| Festival organiser list his festival on the website. | He can now actively follow how many people buy a ticket. | a confirmed purchase |
 
 | Comparable site (its address) | Date we looked | One thing we learned from it |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+|  https://www.ticketmaster.be/  | 05/12/2026 | they use separated taps with the most populair cities wich have the most events. |
+
 
 | What we do not know yet | How and when we will find out |
 | --- | --- |
-| TODO: | TODO: |
+| We dont know how users will experience our website. | Therefore we will have a email where users can send their feedback. When they have sent enough feedback we will find out if they enjoy the website or if there is room left for improvement. |
 
 ## The two tasks, ranked
 
@@ -88,16 +85,16 @@ tells the library how many people are coming.
 
 </td></tr></table>
 
-1. **Task 1 (the primary task):** TODO: the task, as an action
-   - **Type:** TODO: informational, transactional, application or platform
-   - **Outcome:** TODO: what the user has when it is done
-   - **When it fails:** TODO: what users lose
-2. **Task 2:** TODO: the task, as an action
-   - **Type:** TODO: informational, transactional, application or platform
-   - **Outcome:** TODO: what the user has when it is done
-   - **When it fails:** TODO: what users lose
+1. **Task 1 (the primary task):** Buy tickets for a festival
+   - **Type:** Transactional. 
+   - **Outcome:** the user's ticket order is saved for a festival that is still available, and they receive a  booking confirmation.
+   - **When it fails:**  When it fails, visitors do not get their ticket and organisers miss out on ticket sales.
+2. **Task 2:** Browse and compare different festivals all over Belgium
+   - **Type:** Informational.
+   - **Outcome:** the user knows the genre, date, location, ticket price, of each event.
+   - **When it fails:** When it fails, visitors have to search across separate websites to find each festival. 
 
-**Why task 1 must work first:** TODO: two or three sentences
+**Why task 1 must work first:** Ticket booking must work first, because Soundgate's core purpose is to bundle festival discovery with direct ticket sales on one platform. Without a working reservation system, visitors cannot secure their entry.
 
 ## Constraints
 
@@ -114,7 +111,7 @@ people, time and budget. If you have nothing to add, write "None".
 - Test data only: made-up names, e-mail addresses and bookings, never real personal data.
 - No payments.
 - Free plans only.
-- TODO: add any other constraint your project has, or write "None".
+- None
 
 ## Not in this version
 
@@ -131,5 +128,5 @@ events are full more than a week before they take place.
 
 | Left out | Why | We look at it again when |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| We left out the possibility to resell ur ticket on our website. | This way we prevent that the website can be used by people who try to scam others by reselling fake tickets or at a higher price | When te site is built |
+
