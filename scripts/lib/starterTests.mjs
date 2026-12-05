@@ -1,15 +1,15 @@
 // Which of the starter's tests run in this copy. One question decides it: is this copy still the
-// Campus Cycle example?
+// SoundGate example?
 //
-//   'example'  Still Campus Cycle (also after W4, W5, W6 and npm run remove-example): every test runs.
+//   'example'  Still SoundGate (also after W4, W5, W6 and npm run remove-example): every test runs.
 //   'site'     The site has a name of its own (docs/guides/recipes.md, R1): only the tests that hold for
 //              any site run. Those are the ones in tests/site, and the browser checks that read the
-//              site's own checks/checks.json. The starter's tests of the Campus Cycle example and of
+//              site's own checks/checks.json. The starter's tests of the SoundGate example and of
 //              the starter itself are left out, also from the type check and from the build.
 //   'all'      The template itself, before anyone changed it: every test, and the few that hold only
 //              there (a learner's W5 and W6 changes end them).
 //
-// The copy is Campus Cycle while src/content/campus-cycle.ts gives the site that name. The file is
+// The copy is SoundGate while src/content/campus-cycle.ts gives the site that name. The file is
 // read as text and never imported: in a team's copy it may have another name, or be gone.
 //
 // The setting STARTER_TESTS overrides the answer: STARTER_TESTS=all or STARTER_TESTS=site. The
@@ -26,14 +26,14 @@ const ROOT = fileURLToPath(new URL('../..', import.meta.url))
 export const SITE_TSCONFIG = 'tsconfig.site.json'
 
 /**
- * Is this copy still the Campus Cycle example?
+ * Is this copy still the SoundGate example?
  *
  * @param {string} [root] the project's folder
  */
 export function isCampusCycle(root = ROOT) {
   try {
     const content = readFileSync(path.join(root, 'src/content/campus-cycle.ts'), 'utf8')
-    return /^export const SITE_NAME\s*=\s*['"]Campus Cycle['"]/m.test(content)
+    return /^export const SITE_NAME\s*=\s*['"]SoundGate['"]/m.test(content)
   } catch {
     return false
   }
@@ -56,7 +56,7 @@ export function starterTests(env = process.env, root = ROOT) {
 }
 
 /**
- * The starter's tests of the Campus Cycle example and of the starter itself, with the helpers only
+ * The starter's tests of the SoundGate example and of the starter itself, with the helpers only
  * they use: the paths under tests/ that tsconfig.site.json leaves out.
  *
  * @param {string} [root] the project's folder

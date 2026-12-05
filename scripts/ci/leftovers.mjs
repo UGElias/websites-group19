@@ -1,10 +1,10 @@
-// The leftovers check: has your project replaced the Campus Cycle example? CI's `leftovers` job runs
+// The leftovers check: has your project replaced the SoundGate example? CI's `leftovers` job runs
 // this, but only once you switch it on (it is off in a new copy of the starter, because the example is
 // still there on purpose while you learn with it). To switch it on: on GitHub, Settings → Secrets and
 // variables → Actions → Variables → New repository variable, name CAMPUS_CYCLE_LEFTOVERS, value fail.
 //
 // THE RULE: it looks for the example's name and its made-up details
-//   - "Campus Cycle" (also "campus cycle", "CAMPUS CYCLE"),
+//   - "SoundGate" (also "campus cycle", "CAMPUS CYCLE"),
 //   - "campuscycle.example" (the made-up e-mail domain),
 //   - "Workshop B, Student Centre" (the made-up place),
 // in the site's own code and content: every file under src/, apart from
@@ -14,7 +14,7 @@
 //   - photos and fonts.
 // Everything outside src/ is left alone: the guides in docs/ (they explain the example), README.md,
 // the tests in tests/ (they use made-up test data), and the CI and set-up scripts.
-// Comments in your code count too: a comment that still describes Campus Cycle is a leftover as well.
+// Comments in your code count too: a comment that still describes SoundGate is a leftover as well.
 //
 // Run it yourself: node scripts/ci/leftovers.mjs
 import { execFileSync } from 'node:child_process'
@@ -22,7 +22,7 @@ import { readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 
 const PHRASES = [
-  { label: 'Campus Cycle', pattern: /campus\s+cycle/i },
+  { label: 'SoundGate', pattern: /campus\s+cycle/i },
   { label: 'campuscycle.example', pattern: /campuscycle\.example/i },
   { label: 'Workshop B, Student Centre', pattern: /Workshop B,\s*Student Centre/i },
 ]
@@ -69,9 +69,9 @@ export function findLeftovers(files, read = (file) => readFileSync(file, 'utf8')
  * @param {string[]} leftovers what findLeftovers returned
  */
 export function leftoversMessage(leftovers) {
-  if (leftovers.length === 0) return 'Leftovers: none. Your site no longer uses the Campus Cycle example.'
+  if (leftovers.length === 0) return 'Leftovers: none. Your site no longer uses the SoundGate example.'
   return [
-    `Leftovers: ${leftovers.length} place(s) in src/ still use the Campus Cycle example:`,
+    `Leftovers: ${leftovers.length} place(s) in src/ still use the SoundGate example:`,
     ...leftovers.map((line) => `  ${line}`),
     'Replace each one with your own project: its name, its own e-mail address and its own place. Then commit and push again.',
     'Text that is already in your database (pages, workshops) is changed in /admin, not here: this check only reads the files.',

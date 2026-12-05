@@ -4,7 +4,7 @@ import { configDefaults, defineConfig } from 'vitest/config'
 import { exampleTests, starterTests } from './scripts/lib/starterTests.mjs'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
-// In a site that is no longer the Campus Cycle example, the starter's tests of the example and of the
+// In a site that is no longer the SoundGate example, the starter's tests of the example and of the
 // starter itself are left out, and the tests in tests/site still run (scripts/lib/starterTests.mjs).
 const leftOut = starterTests() === 'site' ? exampleTests() : []
 

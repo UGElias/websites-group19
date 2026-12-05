@@ -24,7 +24,7 @@ async function warmUp(paths: string[]) {
 }
 
 export default async function globalSetup() {
-  // A site that is no longer the Campus Cycle example may have no clinics: no test clinic is made.
+  // A site that is no longer the SoundGate example may have no clinics: no test clinic is made.
   if (!EXAMPLE.campusCycle) return warmUp(['/'])
 
   // In case an earlier run stopped while the clinics table was renamed (user-tasks.spec.ts).

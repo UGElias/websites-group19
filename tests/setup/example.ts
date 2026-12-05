@@ -1,4 +1,4 @@
-// What this copy of the starter still has of the Campus Cycle example, for tests that test the example
+// What this copy of the starter still has of the SoundGate example, for tests that test the example
 // itself. After npm run remove-example, a test about the workshops runs only while the site has them.
 // Once the site has a name of its own (docs/guides/recipes.md, R1), only the tests in tests/site and
 // the browser checks of checks/checks.json still run: scripts/lib/starterTests.mjs decides that.
@@ -45,8 +45,8 @@ export const EXAMPLE = {
   repairs: hasCollection('repairs'),
   // The repair clinic and its booking task (example task 2).
   clinic: hasCollection('clinics') && hasCollection('timeSlots') && hasCollection('bookings') && hasPage('/clinics/[slug]'),
-  // Still the Campus Cycle site, not renamed yet: the tests that compare the seed with the course's
-  // Campus Cycle fact sheet run only then (a renamed site has facts of its own), and the browser
+  // Still the SoundGate site, not renamed yet: the tests that compare the seed with the course's
+  // SoundGate fact sheet run only then (a renamed site has facts of its own), and the browser
   // checks make their test clinic only then.
   campusCycle: starterTests() !== 'site',
 }

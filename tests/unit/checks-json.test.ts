@@ -1,4 +1,4 @@
-// The Campus Cycle example's checks/checks.json: the pages it must check, and one page run through the
+// The SoundGate example's checks/checks.json: the pages it must check, and one page run through the
 // course's evaluator (src/checks/checks.ts). The rules for any site's checks.json are in
 // tests/site/checks-json.test.ts.
 import { describe, expect, it } from 'vitest'

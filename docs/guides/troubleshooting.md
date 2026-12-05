@@ -196,7 +196,7 @@ On your own computer:
 
 > SEED: FAILED. The seed did not confirm that it finished. Read the error above, fix it, then run `npm run seed` again: it creates only what is still missing.
 
-**What it means:** the seed adds your first admin account and the Campus Cycle example content. It
+**What it means:** the seed adds your first admin account and the SoundGate example content. It
 must end with the line `SEED: verified`. It did not.
 
 **What to do:** read the message just above this line. The usual ones are

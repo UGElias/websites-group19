@@ -9,7 +9,7 @@ import { EXAMPLE } from '../setup/example'
 
 type PageToScan = { name: string; path: string | (() => string); status?: number }
 
-// A site that is no longer the Campus Cycle example: the pages its own checks/checks.json lists. An
+// A site that is no longer the SoundGate example: the pages its own checks/checks.json lists. An
 // address with a {placeholder} needs a record the example's set-up makes, so it is left out.
 const sitePages: PageToScan[] = pagesToCheck(readChecksFile())
   .filter((page) => !page.path.includes('{'))

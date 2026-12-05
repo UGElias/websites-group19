@@ -2,7 +2,7 @@
 
 At the end of this guide you have **your copy of the starter website**, live on the internet:
 
-- your own repository on GitHub, made from the Campus Cycle starter;
+- your own repository on GitHub, made from the SoundGate starter;
 - a live site at `https://campuscycle-<your name>.vercel.app`, with its editing screen at `/admin`;
 - a Saturday repair clinic you added yourself, with two time slots;
 - your own name on the home page, changed in GitHub's web editor;
@@ -227,7 +227,7 @@ What they mean:
 - **Migrations** build the database's tables. `MIGRATIONS: verified committed migrations` proves
   your live database has every one of them.
 - **First admin created:** your admin account, from `FIRST_ADMIN_EMAIL` and `FIRST_ADMIN_PASSWORD`.
-- **The seed** adds the Campus Cycle example content: the workshops, topics, prices, pages and photos.
+- **The seed** adds the SoundGate example content: the workshops, topics, prices, pages and photos.
   It adds them once. Later builds print `SEED: skipped (the example content was added before; your editors' changes are kept)`.
 
 **Something else?** The build stopped with a message in capitals (`NOT CONFIGURED YET`,
@@ -244,7 +244,7 @@ means your secret is shorter than 32 characters: see
 Always use this address. Vercel also shows longer addresses for each deployment (with a code and
 your account's name in them); those may ask other people to log in to Vercel.
 
-**You should see:** the Campus Cycle home page, with workshops and a panel that says
+**You should see:** the SoundGate home page, with workshops and a panel that says
 **The repair clinic opens soon**.
 
 **Something else?** Vercel gave your project a slightly different address (for example with extra
@@ -344,7 +344,7 @@ You may try a booking. Use made-up details only: this is a practice project, and
 
    ```tsx
    // W4: put your own name in this tagline
-   const TAGLINE = 'Bicycle workshops on campus · a site by the Campus Cycle team'
+   const TAGLINE = 'Bicycle workshops on campus · a site by the SoundGate team'
    ```
 
 4. Change only the text between the two `'` marks, so it holds your own name. For example:
@@ -404,7 +404,7 @@ The CI workflow is called **CI** (the file `.github/workflows/ci.yml`). It has s
 | `migrations` | the migrations apply, no migration is missing, removals are explained |
 | `browser-checks` | the built site in a real browser at 390 and 1100 px wide, with an accessibility check |
 | `ai-note` | the pull request's AI note is filled in (pull requests only) |
-| `leftovers` | the Campus Cycle example is replaced (off until you switch it on) |
+| `leftovers` | the SoundGate example is replaced (off until you switch it on) |
 
 A pull request that changes only documents (files in `docs/`, or Markdown files) skips the
 `browser-checks` job: those files cannot change the site.
