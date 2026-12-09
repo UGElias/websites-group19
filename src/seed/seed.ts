@@ -89,7 +89,7 @@ export const PAGES = [
     title: 'SoundGate',
     slug: 'home',
     // No word about the clinic's times here: it is not in the seed, and until you add it the home page
-    // says "The repair clinic opens soon".
+    // says "The stages open soon".
     intro:
       'SoundGate is the seller of festival tickets. Buy your festival ticket here.',
     // No body: everything else on the home page comes from its own record: the clinic, and the pricing

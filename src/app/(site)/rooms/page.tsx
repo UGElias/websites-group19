@@ -1,4 +1,4 @@
-// The repair clinic's list page, where the menu's "Repair clinic" link goes. It lists every clinic
+// The repair clinic's list page, where the menu's "Rooms" link goes. It lists every clinic
 // with a link to its own page. Until an editor adds a clinic in /admin, it says so honestly and
 // explains what the clinic will be, instead of showing an empty page.
 import type { Metadata } from 'next'
@@ -17,7 +17,7 @@ export const dynamic = 'force-dynamic'
 const CLINIC_IMAGE = 'clinic-tools'
 
 export const metadata: Metadata = {
-  title: 'Repair clinic',
+  title: 'Rooms',
   description: 'Book a time slot at the SoundGate repair clinic and bring your bicycle for a check or a repair.',
 }
 
@@ -30,23 +30,23 @@ export default async function ClinicsPage() {
   return (
     <div className="pb-6">
       <PageTitle
-        title="Repair clinic"
+        title="Rooms"
         intro="Bring your bicycle to the clinic for a check or a repair. Book a time slot first, so we are ready for you."
         image={imageFrom(picture)}
       />
       {clinics.length === 0 ? (
         <Notice tone="warning" label="Not open yet" className="max-w-3xl">
-          <p className="font-heading text-xl font-extrabold">The repair clinic opens soon</p>
+          <p className="font-heading text-xl font-extrabold">The stages open soon</p>
           <p>When it opens, you can book a time slot on this page and bring your bicycle for a check or a repair.</p>
         </Notice>
       ) : (
         <ul className="grid max-w-3xl gap-block">
           {clinics.map((clinic) => (
             <li key={clinic.id} className="grid">
-              <FramedCard title={clinic.name} href={`/clinics/${clinic.slug}`} accent="coral" headingLevel="h2">
+              <FramedCard title={clinic.name} href={`/rooms/${clinic.slug}`} accent="coral" headingLevel="h2">
                 <p className="font-semibold">{formatWhen(clinic)}</p>
                 <p>{clinic.summary}</p>
-                <ButtonLink href={`/clinics/${clinic.slug}`} className="w-fit">Book a time slot</ButtonLink>
+                <ButtonLink href={`/rooms/${clinic.slug}`} className="w-fit">Book a time slot</ButtonLink>
               </FramedCard>
             </li>
           ))}

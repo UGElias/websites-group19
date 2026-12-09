@@ -6,6 +6,9 @@ import * as migration_20261004_205526_booking_request_id from './20261004_205526
 import * as migration_20261004_222941_members_area from './20261004_222941_members_area';
 import * as migration_20261205_133742_remove_example from './20261205_133742_remove_example';
 import * as migration_20261209_105918_timeslot_capacity from './20261209_105918_timeslot_capacity';
+import * as migration_20261209_115624_equipment from './20261209_115624_equipment';
+import * as migration_20261209_121923_room_equipment from './20261209_121923_room_equipment';
+import * as migration_20261209_124705_group_size from './20261209_124705_group_size';
 
 export const migrations = [
   {
@@ -46,6 +49,21 @@ export const migrations = [
   {
     up: migration_20261209_105918_timeslot_capacity.up,
     down: migration_20261209_105918_timeslot_capacity.down,
-    name: '20261209_105918_timeslot_capacity'
+    name: '20261209_105918_timeslot_capacity',
+  },
+  {
+    up: migration_20261209_115624_equipment.up,
+    down: migration_20261209_115624_equipment.down,
+    name: '20261209_115624_equipment',
+  },
+  {
+    up: migration_20261209_121923_room_equipment.up,
+    down: migration_20261209_121923_room_equipment.down,
+    name: '20261209_121923_room_equipment',
+  },
+  {
+    up: migration_20261209_124705_group_size.up,
+    down: migration_20261209_124705_group_size.down,
+    name: '20261209_124705_group_size'
   },
 ];
