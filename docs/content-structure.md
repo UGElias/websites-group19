@@ -42,10 +42,17 @@ list and each event's page. Status: checked.
 
 | Content | User question | Source | Kept up to date by (a role) | Pages | Status |
 | --- | --- | --- | --- | --- | --- |
-| TODO: | TODO: | TODO: | TODO: | TODO: | TODO: to write, written or checked |
-| TODO: | TODO: | TODO: | TODO: | TODO: | TODO: |
+| Different time slots to be added| Make communication more clear| Source? | Whole group | 2 | write |
+
 
 ## Content model
+
+**After Hand In 2** 
+- each collection with its fields. Your model has at least four collections of your own topic;
+  users, media and pages do not count;
+- each relation between two collections: one-to-many or many-to-many;
+- your one many-to-many relation, and the page that shows it from each side;
+- a picture of the genre. (needs to be added)
 
 <table width="100%"><tr></tr><tr><td>
 
@@ -69,17 +76,15 @@ event's page lists its speakers, and each speaker's page lists their events.
 
 | Collection | Its fields |
 | --- | --- |
-| TODO: | TODO: |
-| TODO: | TODO: |
-| TODO: | TODO: |
-| TODO: | TODO: |
+| Equipment  | 'name' |
+| Bookings | timeslot, name, email, note, groupsize |
+
 
 | Relation between | One-to-many or many-to-many |
 | --- | --- |
-| TODO: two collections | TODO: |
-| TODO: two collections | TODO: |
+| Pending: two collections | Pending: |
 
-- **Our many-to-many:** TODO: the two collections, and the page that shows it from each side
+- **Our many-to-many:** DONE: the two collections, and the page that shows it from each side
 - **Our drawing:** TODO: the line that shows the picture
 
 ## Sitemap
@@ -98,14 +103,13 @@ event's page (`/events/<slug>`), which shows the seats left and the reservation 
 
 | Page | Address | Its job | Leads to |
 | --- | --- | --- | --- |
-| TODO: | TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: | TODO: |
+| Home | ### | Basic info+quick link to available bookings | rooms, about, contact |
 
 | Page that does not count | Address |
 | --- | --- |
-| The confirmation page | TODO: |
-| The privacy page | TODO: |
-| The not-found page | TODO: what a user sees at an address that does not exist |
+| The confirmation page | "address vercel" |
+| The privacy page | "address vercel" |
+| The not-found page | "address vercel" |
 
 ## Navigation labels
 
@@ -119,10 +123,19 @@ users use, and give your reason where a choice was not obvious.
 
 </td></tr></table>
 
-- **The words in our main menu:** TODO: in the order they appear
-- **Why users will understand these words:** TODO:
+- **The words in our main menu:** 'Company Name', Possible rooms, Good to know (not correct yet)
+- **Why users will understand these words:** It is clear that different stages would have certain differences
 
 ## Each user task, step by step
+
+**Tasks after Hand In 2** 
+Task: Book one of two stages
+1. On the home page, the user chooses "Rooms" in the menu.
+2. The user selects one of the stages, divided by music genre
+3. The user selects a time slot (there currently is only one)
+4. The user fills in their name, email address, group size (optional), and can fill in a note (optional)
+5. The user presses "Book this slot"
+6. The site gives a confirmation of the booking
 
 <table width="100%"><tr></tr><tr><td>
 
@@ -140,14 +153,10 @@ steps on the live site without asking you.
 
 </td></tr></table>
 
-**Task 1:** TODO: the name of your primary task
+**Task 1:** Update all references to the example site
 
-1. TODO: the page, what the user does, and what they see next
-2. TODO: the next step
-3. TODO: the last step, which is the outcome of the task
+1. Main title needs to be changed
+2. Images need to be updated
+3. Good to know needs to be updated
 
-**Task 2:** TODO: the name of your second task
-
-1. TODO: the page, what the user does, and what they see next
-2. TODO: the next step
-3. TODO: the last step, which is the outcome of the task
+**Task 2:** 
