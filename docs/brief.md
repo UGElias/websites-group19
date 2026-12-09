@@ -18,6 +18,8 @@ In a team, write under the title who wrote this document, by first name or GitHu
 
 ## What the site is for
 
+**After Hand In 2** Booking site to book for a festival, with the choice between time slots and stages.
+
 <table width="100%"><tr></tr><tr><td>
 
 **Guidance.** Write the promise the site makes as one sentence, in the form given below. The

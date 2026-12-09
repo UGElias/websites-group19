@@ -18,7 +18,7 @@ import { SiteFacts } from './globals/SiteFacts'
 import { restrictLinkedDeletion } from './lib/modelSchema'
 import { createFirstAdmin } from './lib/firstAdmin'
 import { isEditor } from './access'
-import { Equipment } from './collections/Equipment.ts'
+import { Equipment } from './collections/Equipment'
 // A Neon (or Vercel Storage) connection string's `sslmode=require`/`prefer` makes `pg` print a
 // "SECURITY WARNING" on every connection - this Payload's own pool opens with the database address
 // directly, so without this it printed on every `npm run dev` and every production function. Shared
