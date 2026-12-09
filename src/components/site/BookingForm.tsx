@@ -137,11 +137,19 @@ export function BookingForm(props: BookingFormProps) {
           {errors.email && <FieldError id="email-error">{errors.email}</FieldError>}
         </div>
 
+                <div className="grid gap-2">
+          <Label htmlFor="groupSize">
+            How many people <span className="font-normal text-ink-soft">(optional)</span>
+          </Label>
+          <Input id="groupSize" name="groupSize" type="number" inputMode="numeric" min={1} max={40} defaultValue={values.groupSize} className="scroll-mt-16" {...problem('groupSize')} />
+          {errors.groupSize && <FieldError id="groupSize-error">{errors.groupSize}</FieldError>}
+        </div>
+
         <div className="grid gap-2">
           <Label htmlFor="note">
             Note <span className="font-normal text-ink-soft">(optional)</span>
           </Label>
-          <p id="note-hint" className="text-ink-soft">For example, what is wrong with your bicycle. At most 500 characters.</p>
+          <p id="note-hint" className="text-ink-soft">For example, what artists you will listen to. At most 500 characters.</p>
           <Textarea
             id="note"
             name="note"

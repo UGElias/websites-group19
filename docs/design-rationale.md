@@ -19,6 +19,8 @@ Write under the title who wrote this document, by first name or GitHub username.
 
 ## Sketches
 
+**After Hand In 2** The website still maintains the structure of the example, but the bookings have been renamed to be more appropiate for our use case.
+
 <table width="100%"><tr></tr><tr><td>
 
 **Guidance.** Show your first sketches of the main pages, at phone width and at laptop width, and
@@ -34,8 +36,8 @@ on the event's page, under the seats left, so that the user sees both at once.
 
 </td></tr></table>
 
-- **Our sketches:** TODO: the lines that show your pictures, or links to them
-- **What we changed between them:** TODO:
+- **Our sketches:** A simple home page that leads you to more information, or to our bookings
+- **What we changed between them:** Added appropiate booking options
 
 ## Palette and type
 
@@ -138,6 +140,8 @@ event is full, the event now shows "Full", and the name and e-mail address stay 
 | Saved | TODO: |
 
 ## What makes it our own
+
+**After Hand In 2** Parts of the terminology have been changed to reflect our website idea.
 
 <table width="100%"><tr></tr><tr><td>
 
