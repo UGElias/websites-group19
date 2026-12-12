@@ -54,7 +54,7 @@ test.describe('task 2: book a time slot at the repair clinic', () => {
   // Opens the test clinic from the clinic list, as a user would.
   async function openClinic(page: Page) {
     const { clinic } = readFixture()
-    await page.goto('/clinics')
+    await page.goto('/rooms')
     await page.getByRole('main').getByRole('link', { name: clinic.name }).first().click()
     await expect(page).toHaveURL(new RegExp(`/clinics/${clinic.slug}$`))
     await expect(page.getByRole('heading', { level: 1, name: clinic.name })).toBeVisible()
