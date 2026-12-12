@@ -18,7 +18,7 @@ import { createBooking } from '../../src/tasks/book-slot/createBooking'
 import { allowRequest } from '../../src/tasks/book-slot/guards'
 import { bookingRef } from '../../src/tasks/book-slot/receipt'
 import ClinicPage, { generateMetadata as clinicMetadata } from '../../src/app/(site)/clinics/[slug]/page'
-import BookedPage from '../../src/app/(site)/clinics/[slug]/booked/page'
+import BookedPage from '../../src/app/(site)/rooms/[slug]/booked/page'
 
 // These tests delete every booking, slot and clinic: never on a real database.
 refuseUnlessThrowAwayTestDatabase()
@@ -449,7 +449,7 @@ describe('example task 2: book a clinic slot', () => {
         expect(html, String(ref)).toContain(CANT_SHOW)
         expect(html, String(ref)).not.toContain('Your booking is saved')
         expect(html, String(ref)).not.toMatch(/9 October|16 October|Test Person/)
-        expect(html, String(ref)).toContain('href="/clinics/test-clinic"')
+        expect(html, String(ref)).toContain('href="/rooms/test-clinic"')
       }
     })
   })
