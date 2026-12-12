@@ -104,8 +104,8 @@ events list and on each event's page.
 
 | Principle | What we did | Where it shows on our site |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Visibility of system status | The Rooms card says "The stages open soon" and explains that groups can book an hour once they open | Rooms card on the Home page |
+| Signifiers | The "Rooms" button is a solid dark button with a shadow, so it looks clickable. | Hero section on the Home page |
 | TODO: | TODO: | TODO: |
 
 ## Forms and feedback
