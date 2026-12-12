@@ -56,7 +56,7 @@ test.describe('task 2: book a time slot at the repair clinic', () => {
     const { clinic } = readFixture()
     await page.goto('/rooms')
     await page.getByRole('main').getByRole('link', { name: clinic.name }).first().click()
-    await expect(page).toHaveURL(new RegExp(`/clinics/${clinic.slug}$`))
+    await expect(page).toHaveURL(new RegExp(`/rooms/${clinic.slug}$`))
     await expect(page.getByRole('heading', { level: 1, name: clinic.name })).toBeVisible()
   }
 
@@ -158,7 +158,7 @@ test.describe('task 2: book a time slot at the repair clinic', () => {
     // The clinics table is renamed for a moment (fixture.ts break): every read of a clinic fails.
     runFixture('break')
     try {
-      const response = await page.goto(`/clinics/${clinic.slug}`)
+      const response = await page.goto(`/rooms/${clinic.slug}`)
       expect(response?.status()).toBe(500)
       await expect(page.getByRole('heading', { level: 1, name: 'This page could not be shown' })).toBeVisible()
       await expect(page.getByRole('link', { name: 'All repair clinics' })).toBeVisible()
