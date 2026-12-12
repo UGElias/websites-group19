@@ -37,25 +37,25 @@ export default async function HomePage() {
         image={imageFrom(picture)}
         actions={
           <ButtonLink href={clinic ? `/clinics/${clinic.slug}` : '/clinics'} size="lg">
-            Repair clinic
+            Festival tickets
           </ButtonLink>
         }
       />
 
       <section aria-labelledby="clinic" className="grid gap-block">
         <div className="framed grid content-start gap-4 p-6 offset-coral sm:p-8">
-          <Badge tone="coral">Let us fix it</Badge>
-          <h2 id="clinic" className="text-2xl">Repair clinic</h2>
+          <Badge tone="coral">Buy your ticket here</Badge>
+          <h2 id="clinic" className="text-2xl">Festival tickets</h2>
           {clinic ? (
             <>
               <p className="font-semibold">{clinic.name} · {formatWhen(clinic)}</p>
               <p>{clinic.summary}</p>
-              <ButtonLink href={`/clinics/${clinic.slug}`} className="w-fit">Book a time slot</ButtonLink>
+              <ButtonLink href={`/clinics/${clinic.slug}`} className="w-fit">Book a festival</ButtonLink>
             </>
           ) : (
             <>
-              <p className="font-semibold">The repair clinic opens soon</p>
-              <p>When it opens, you can book a time slot here and bring your bicycle for a check or a repair.</p>
+              <p className="font-semibold">The ticket shop opens soon</p>
+              <p>When it opens, you can buy a festival ticket.</p>
             </>
           )}
         </div>
