@@ -4,7 +4,7 @@ import { createElement, isValidElement, type ReactNode } from 'react'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 import { BookingProblem } from '../../src/components/site/BookingProblem'
-import ClinicError from '../../src/app/(site)/clinics/[slug]/error'
+import ClinicError from '../../src/app/(site)/rooms/[slug]/error'
 
 const FULL = 'This slot is full. Choose another time.'
 const values = { timeSlot: '', name: 'Test Person', email: 'test@campuscycle.example', note: '' }
