@@ -17,8 +17,8 @@
 // The first editor account (from FIRST_ADMIN_EMAIL and FIRST_ADMIN_PASSWORD) is a separate step that
 // runs first, on every run: it is created only when no editor exists yet (src/seed/run.ts).
 //
-// It creates no festivals, no time slots and no bookings: editors add festivals and their days
-// themselves in /admin.
+// It also adds a few made-up festivals, with their genres, locations and days (src/seed/festivals.ts),
+// so a new laptop or test database has festivals to filter and book. It creates no bookings.
 //
 // To replace the example with your own content:
 // - before your first deploy: change the facts in src/content/campus-cycle.ts and the page texts
@@ -32,6 +32,7 @@ import { fileURLToPath } from 'node:url'
 import type { CollectionSlug, Payload, Where } from 'payload'
 import { SITE_FACTS, MADE_UP_DATA_NOTICE } from '../content/campus-cycle'
 import { PlainError } from '../lib/plainError'
+import { dayOpenings, festivalDay, SEED_FESTIVALS, SEED_GENRES, SEED_LOCATIONS } from './festivals'
 import { richText } from './richText'
 
 // true: a new site starts with the SoundGate example. Set it to false before your first deploy to
@@ -304,6 +305,47 @@ export async function seed(
       overrideAccess: true,
     })
     result.created += 1
+  }
+
+  // 5. The made-up festivals (src/seed/festivals.ts): first the genres and locations they link to,
+  // then each festival, then its days. Each is looked for first, by its slug (a day: by its festival
+  // and its opening time), so a record an editor changed is never overwritten.
+  const genreIds = new Map<string, number>()
+  for (const genre of SEED_GENRES) {
+    const id = await keepOrCreate(await findOne('genres', { slug: { equals: genre.slug } }), () =>
+      payload.create({ collection: 'genres', data: genre, overrideAccess: true }),
+    )
+    genreIds.set(genre.slug, id)
+  }
+  const locationIds = new Map<string, number>()
+  for (const location of SEED_LOCATIONS) {
+    const id = await keepOrCreate(await findOne('locations', { slug: { equals: location.slug } }), () =>
+      payload.create({ collection: 'locations', data: location, overrideAccess: true }),
+    )
+    locationIds.set(location.slug, id)
+  }
+  for (const festival of SEED_FESTIVALS) {
+    const { firstDay, lastDay, location, genres, tickets, ...fields } = festival
+    const festivalId = await keepOrCreate(await findOne('clinics', { slug: { equals: festival.slug } }), () =>
+      payload.create({
+        collection: 'clinics',
+        data: {
+          ...fields,
+          startDate: festivalDay(firstDay),
+          endDate: lastDay ? festivalDay(lastDay) : null,
+          location: locationIds.get(location),
+          genres: genres.map((slug) => genreIds.get(slug)).filter((id) => id !== undefined),
+        },
+        overrideAccess: true,
+      }),
+    )
+    const openings = dayOpenings(festival)
+    for (const [index, startsAt] of openings.entries()) {
+      await keepOrCreate(
+        await findOne('timeSlots', { and: [{ clinic: { equals: festivalId } }, { startsAt: { equals: startsAt } }] }),
+        () => payload.create({ collection: 'timeSlots', data: { clinic: festivalId, startsAt, places: tickets[index] }, overrideAccess: true }),
+      )
+    }
   }
 
   return result
