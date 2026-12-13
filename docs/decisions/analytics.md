@@ -26,8 +26,10 @@ many people who open an event's page go on to reserve a seat (requirement R1).
 
 </td></tr></table>
 
-- **The question:** TODO: one sentence
-- **The need or requirement behind it:** TODO:
+- **The question:** Do we measure how SoundGate is used, and with which tool?
+- **The need or requirement behind it:** we want to know how many users open the festivals list
+  (task 2) and a festival's page, where the booking form is (task 1), so we can see whether users
+  find their way from the home page to a booking.
 
 ## Options considered
 
@@ -45,8 +47,9 @@ opens an event's page.
 
 | Option | What it would give | What it would cost |
 | --- | --- | --- |
-| No analytics | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| No analytics | Nothing to set up, and no data about users leaves the site. | We cannot see whether anyone opens the festivals list or a festival's page. |
+| Vercel Web Analytics | Page views per page, with the page users came from, their country and their kind of device. The starter has it built in (`src/lib/analytics.ts`). | Free on the Hobby plan up to 50,000 events a month, with one month of reports. Custom events (`filter_used`, `booking_saved`) need the paid Pro plan. |
+| Matomo | Detailed statistics, custom events included. | Someone must host and maintain it; nobody does that for us. |
 
 ## The decision
 
@@ -63,8 +66,12 @@ the browser's Network tab open, and saw the request named `view` that records a 
 
 </td></tr></table>
 
-- **We chose:** TODO:
-- **What we installed, and where its settings are:** TODO:
+- **We chose:** Vercel Web Analytics.
+- **What we installed, and where its settings are:** the starter's built-in support. The setting
+  `NEXT_PUBLIC_ANALYTICS=vercel` is in `.env.production`, so the live site loads Vercel's
+  `<Analytics />` (`src/app/(site)/layout.tsx`). The festivals list sends `filter_used` and the
+  confirmation page sends `booking_saved` (`src/lib/analytics.ts`); on Hobby, Vercel drops those two.
+  In Vercel, the project's **Analytics** tab must be switched on with **Enable**.
 - **How we checked that it does what we expected:** TODO:
 - **Who took part in the decision:** TODO:
 
@@ -81,8 +88,12 @@ will answer our question.
 
 </td></tr></table>
 
-- **Why we chose it:** TODO: each reason with what you checked
-- **What this evidence cannot tell us:** TODO:
+- **Why we chose it:** it needs no second account, because the site already runs on Vercel, and the
+  starter already holds the code. Vercel's pricing page says Web Analytics is free on Hobby up to
+  50,000 events a month. Vercel's privacy page says it stores no IP address and uses no third-party
+  cookies, so it fits a site that keeps as little about users as it can.
+- **What this evidence cannot tell us:** whether page views alone answer our question: without
+  custom events we cannot count how many users really book a ticket.
 
 ## Consequences
 
@@ -96,11 +107,19 @@ leave the tool, we remove the setting and switch Analytics off in Vercel.
 
 </td></tr></table>
 
-- **Its cost in money and in time:** TODO:
-- **Who maintains it:** TODO:
-- **What we give up:** TODO: what you cannot learn, and what the free plan leaves out
-- **How we could leave the tool later:** TODO:
-- **The data it collects about our users, and whether it needs a cookie banner:** TODO:
+- **Its cost in money and in time:** no money on Hobby; a few minutes to switch it on and check it.
+  Above 50,000 events a month, collection pauses until the next month.
+- **Who maintains it:** TODO: the role that keeps an eye on it
+- **What we give up:** custom events (filters used, bookings saved) and reports older than one
+  month, which the free plan leaves out.
+- **How we could leave the tool later:** remove `NEXT_PUBLIC_ANALYTICS` from `.env.production`,
+  deploy again, and switch Analytics off in Vercel. The privacy page then drops its part on counting
+  visits.
+- **The data it collects about our users, and whether it needs a cookie banner:** per Vercel: the
+  page, the page users came from, country and city, browser, device and operating system; no IP
+  address; a visit is recognised by a hash of the request that is thrown away after 24 hours; no
+  third-party cookies. The privacy page says so. Because it stores nothing on the user's device, we
+  show no cookie banner. TODO: the team confirms this conclusion.
 
 ## Facts read on
 
@@ -115,7 +134,8 @@ limits change, so the date tells the next reader how old the facts are. Add a ro
 
 | Page | Its link | Read on |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: date |
+| Vercel: Web Analytics privacy and compliance | https://vercel.com/docs/analytics/privacy-policy | 13 December 2026 |
+| Vercel: Web Analytics limits and pricing | https://vercel.com/docs/analytics/limits-and-pricing | 13 December 2026 |
 
 ## Review when
 
@@ -129,4 +149,5 @@ because the free plan cannot answer that.
 
 </td></tr></table>
 
-TODO: when to review it.
+We review it when we need to know how many users really book a ticket, because the free plan
+cannot count that, or when the site gets near 50,000 page views a month.

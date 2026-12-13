@@ -25,8 +25,9 @@ a seat need to find the building (requirement R4).
 
 </td></tr></table>
 
-- **The question:** TODO: one sentence
-- **The need or requirement behind it:** TODO:
+- **The question:** Do we show a map of where SoundGate is, and from which service?
+- **The need or requirement behind it:** a user with a question about a festival or a ticket looks
+  for SoundGate on the Contact page; a map shows at a glance where the office is.
 
 ## Options considered
 
@@ -52,8 +53,9 @@ no data to anyone, but a user must look up the way in another app.
 
 | Option | What it would give | What it would cost |
 | --- | --- | --- |
-| No integration | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| No integration | The place as text on the Contact page; no data leaves the site. | A user must look up the way in another app. |
+| A map from OpenStreetMap | A map with a marker on the Contact page, from the course's list of candidates. | No account, no key and no fee; the tile servers run on donations and give no guarantee. |
+| A chat window (tawk.to) | Users could ask a question straight away. | An account, someone to answer the chat, and every message a user types goes to the provider. |
 
 ## The decision
 
@@ -70,8 +72,11 @@ laptop: the map shows the marker on the library.
 
 </td></tr></table>
 
-- **We chose:** TODO:
-- **What we installed, and where its settings are:** TODO:
+- **We chose:** a map from OpenStreetMap on the Contact page.
+- **What we installed, and where its settings are:** OpenStreetMap's own embed (an `<iframe>`), in
+  `src/app/(site)/contact/page.tsx`, with a link under it that opens the same map on its own page.
+  The place is in the `bbox` and `marker` numbers of the frame's address. Nothing else is installed,
+  and there is no setting.
 - **How we checked that it does what we expected:** TODO:
 - **Who took part in the decision:** TODO:
 
@@ -88,8 +93,10 @@ us how many users would look at a map.
 
 </td></tr></table>
 
-- **Why we chose it:** TODO: each reason with what you checked
-- **What this evidence cannot tell us:** TODO:
+- **Why we chose it:** it needs no account and no key, and costs nothing: OpenStreetMap's tile usage
+  policy asks for none. It sends less about users than a chat window would: only what a browser
+  sends when it loads the map, and only on the Contact page.
+- **What this evidence cannot tell us:** how many users would look at a map at all.
 
 ## Consequences
 
@@ -103,12 +110,21 @@ privacy page says so. When the service is down, the page still shows the address
 
 </td></tr></table>
 
-- **The accounts it needs, and its cost in money and in time:** TODO:
-- **Who maintains it:** TODO:
-- **What we give up:** TODO:
-- **How we could leave the service later:** TODO:
-- **The personal data that leaves our site, and whether it needs a cookie banner:** TODO:
-- **What happens to our site when the service is down:** TODO:
+- **The accounts it needs, and its cost in money and in time:** no account and no money; a few
+  minutes to change the place on the map.
+- **Who maintains it:** TODO: the role that keeps an eye on it
+- **What we give up:** a guarantee: the tile servers run on donations, are "best-effort" and may
+  block a site without notice. The map's "© OpenStreetMap contributors" line must stay visible.
+- **How we could leave the service later:** delete the `<iframe>` and its link from the Contact page,
+  and the part on the map from the privacy page.
+- **The personal data that leaves our site, and whether it needs a cookie banner:** when the map
+  loads, openstreetmap.org receives the user's IP address, browser and device, and the page that
+  shows the map (its privacy policy, section 8.6). The privacy page says so. The policy says
+  OpenStreetMap's services use cookies, but not whether the embedded map sets one. TODO: the team
+  checks this in the browser (F12, Application, Cookies, on `/contact`) and decides whether a
+  cookie banner is needed.
+- **What happens to our site when the service is down:** the frame stays empty, and the rest of the
+  Contact page, the e-mail address and the place as text, still works.
 
 ## Facts read on
 
@@ -123,7 +139,8 @@ limits change, so the date tells the next reader how old the facts are. Add a ro
 
 | Page | Its link | Read on |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: date |
+| OpenStreetMap Foundation: privacy policy | https://osmfoundation.org/wiki/Privacy_Policy | 13 December 2026 |
+| OpenStreetMap Foundation: tile usage policy | https://operations.osmfoundation.org/policies/tiles/ | 13 December 2026 |
 
 ## Review when
 
@@ -136,4 +153,4 @@ enough.
 
 </td></tr></table>
 
-TODO: when to review it.
+We review it when the map stops loading on the live site, or when SoundGate's place changes.
