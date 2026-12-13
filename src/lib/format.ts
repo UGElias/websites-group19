@@ -2,32 +2,45 @@
 // or a time looks the same everywhere on the site (and you change the format here, once).
 import type { Media } from '@/payload-types'
 
-// The time zone every time on the site is shown in: the clinic's own. The database keeps UTC.
+// The time zone every time on the site is shown in: Belgium's own. The database keeps UTC.
 export const SITE_TIME_ZONE = 'Europe/Brussels'
 
-/** 15 -> "EUR 15". */
+/** 15 -> "EUR 15"; 89.5 -> "EUR 89.50" (cents only when the price has them). */
 export function formatPrice(euros: number): string {
-  return `EUR ${euros}`
+  return `EUR ${Number.isInteger(euros) ? euros : euros.toFixed(2)}`
 }
 
-// A space that never breaks a line (a non-breaking space), for words that belong together.
-const KEEP_TOGETHER = '\u00a0'
-
-type When = { day: string; startTime: string; endTime?: string | null; latestEnd?: string | null }
+type When = {
+  startDate?: string | null
+  endDate?: string | null
+  startTime: string
+  endTime?: string | null
+}
 
 /**
- * When something happens, from its record: "Tuesday 18:30–20:00"; "Saturday from 13:00, ends by 15:00"
- * when it only has a latest end; or "Saturday from 10:00" when the record has no end at all (never
- * make one up).
+ * The days of a festival, from its first and last day: "12 July 2027", "12–14 July 2027" or
+ * "30 June – 2 July 2027" (formatRange leaves out what both days share). Null when the festival has
+ * no first day yet: then nothing is shown, never a made-up date.
  */
-export function formatWhen({ day, startTime, endTime, latestEnd }: When): string {
-  if (endTime) return `${day} ${startTime}–${endTime}`
-  // KEEP_TOGETHER: "ends by 15:00" never breaks over two lines in a narrow card.
-  return latestEnd ? `${day} from ${startTime}, ends${KEEP_TOGETHER}by${KEEP_TOGETHER}${latestEnd}` : `${day} from ${startTime}`
+export function formatDates(startDate?: string | null, endDate?: string | null): string | null {
+  if (!startDate) return null
+  const dates = new Intl.DateTimeFormat('en-GB', { timeZone: SITE_TIME_ZONE, dateStyle: 'long' })
+  const start = new Date(startDate)
+  return endDate ? dates.formatRange(start, new Date(endDate)) : dates.format(start)
 }
 
 /**
- * When a clinic time slot starts, as people in Brussels read it: "Saturday 10 October, 15:00".
+ * When a festival happens, from its record: "12–14 July 2027 · 12:00–23:00", or only the hours
+ * ("12:00–23:00") while it has no dates yet.
+ */
+export function formatWhen({ startDate, endDate, startTime, endTime }: When): string {
+  const hours = endTime ? `${startTime}–${endTime}` : `from ${startTime}`
+  const dates = formatDates(startDate, endDate)
+  return dates ? `${dates} · ${hours}` : hours
+}
+
+/**
+ * When a festival day (time slot) starts, as people in Brussels read it: "Saturday 10 October, 15:00".
  * The database keeps every time in UTC (world time), which is 1 hour behind Brussels in winter and 2 in
  * summer, so the stored value is always turned into Brussels time first. The list, the form and the
  * confirmation all use this, so a slot reads the same everywhere.

@@ -18,7 +18,7 @@ import { BookingForm } from '@/components/site/BookingForm'
 import { Notice } from '@/components/site/Notice'
 import { PageTitle } from '@/components/site/PageTitle'
 import { ParentLink } from '@/components/site/ParentLink'
-import { formatSlotTime, formatWhen, imageFrom } from '@/lib/format'
+import { formatPrice, formatSlotTime, formatWhen, imageFrom } from '@/lib/format'
 import { membersAreaOn, signedInMember } from '@/lib/membersArea'
 import config from '@/payload.config'
 
@@ -103,8 +103,9 @@ export default async function FestivalPage({ params }: Props) {
       limit: 1,
     })
   ).docs[0]
-  // The place, from the Site facts global (src/globals/SiteFacts.ts).
-  const facts = await payload.findGlobal({ slug: 'site-facts', depth: 0 })
+  // depth: 1 above gives the location and the genres as whole records (name, slug), not only ids.
+  const location = typeof festival.location === 'object' ? festival.location : null
+  const genres = (festival.genres ?? []).filter((genre) => typeof genre === 'object')
 
   // The optional members' area (src/lib/membersArea.ts): who is logged in, so the form can say that
   // this booking will be saved to their account and fill in their name and e-mail address. While the
@@ -132,16 +133,19 @@ export default async function FestivalPage({ params }: Props) {
           <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2">
             <dt className="text-ink-soft">When</dt>
             <dd className="font-semibold">{formatWhen(festival)}</dd>
-            {festival.capacity && (
+            {location && (
               <>
-                <dt className="text-ink-soft">Availability</dt>
-                <dd className="font-semibold">{festival.capacity} people</dd>
+                <dt className="text-ink-soft">Where</dt>
+                <dd className="min-w-0 font-semibold [overflow-wrap:anywhere]">
+                  {location.name}, {location.city}
+                </dd>
               </>
             )}
-            {facts.place && (
+            {/* != null: a price of 0 (a free festival) is still shown. */}
+            {festival.price != null && (
               <>
-                <dt className="text-ink-soft">Place</dt>
-                <dd className="min-w-0 font-semibold [overflow-wrap:anywhere]">{facts.place}</dd>
+                <dt className="text-ink-soft">Day ticket</dt>
+                <dd className="font-semibold">{formatPrice(festival.price)}</dd>
               </>
             )}
           </dl>
@@ -151,17 +155,17 @@ export default async function FestivalPage({ params }: Props) {
           <section aria-labelledby="about" className="grid gap-3">
             <h2 id="about" className="text-2xl">About the festival</h2>
             <p className="max-w-(--container-reading)">{festival.summary}</p>
-            {(festival.equipment ?? []).length > 0 && (
-              <section aria-labelledby="equipment" className="grid gap-3">
-                <h2 id="equipment" className="text-2xl">Equipment</h2>
+            {/* The many-to-many seen from the festival: each genre leads to its own page, which lists
+                its festivals (the other side, src/app/(site)/genres/[slug]/page.tsx). */}
+            {genres.length > 0 && (
+              <section aria-labelledby="genres" className="grid gap-3">
+                <h2 id="genres" className="text-2xl">Genres</h2>
                 <ul className="grid gap-1">
-                  {(festival.equipment ?? []).map((item) =>
-                    typeof item === 'object' ? (
-                      <li key={item.id}>
-                        <Link href={`/equipment/${item.slug}`}>{item.name}</Link>
-                      </li>
-                    ) : null,
-                  )}
+                  {genres.map((genre) => (
+                    <li key={genre.id}>
+                      <Link href={`/genres/${genre.slug}`}>{genre.name}</Link>
+                    </li>
+                  ))}
                 </ul>
               </section>
             )}

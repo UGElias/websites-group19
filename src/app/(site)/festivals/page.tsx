@@ -1,7 +1,6 @@
-// The festivals, /festivals, with a filter in the address: /festivals?equipment=<slug> lists only
-// the festivals that have that equipment. The filter is a plain form that sends with GET, so it
-// works without JavaScript, the Back button returns to it, and a filtered list can be bookmarked or
-// shared.
+// The festivals, /festivals, with a filter in the address: /festivals?genre=rock lists only the
+// festivals of that genre. The filter is a plain form that sends with GET, so it works without
+// JavaScript, the Back button returns to it, and a filtered list can be bookmarked or shared.
 import type { Metadata } from 'next'
 import { getPayload } from 'payload'
 import { ButtonLink } from '@/components/site/ButtonLink'
@@ -25,19 +24,19 @@ export const metadata: Metadata = {
   description: 'The festivals on SoundGate: pick one and book a ticket for a festival day.',
 }
 
-// The address's ?equipment=... (Next.js passes it; a test may call the page without it).
-type Props = { searchParams?: Promise<{ equipment?: string }> }
+// The address's ?genre=... (Next.js passes it; a test may call the page without it).
+type Props = { searchParams?: Promise<{ genre?: string }> }
 
 export default async function FestivalsPage({ searchParams }: Props = {}) {
-  const { equipment = '' } = (await searchParams) ?? {}
+  const { genre = '' } = (await searchParams) ?? {}
   const payload = await getPayload({ config })
-  // The choices for the filter, and the one chosen (none when the address names no known equipment).
-  const choices = (await payload.find({ collection: 'equipment', sort: 'name', depth: 0, limit: 100 })).docs
-  const chosen = choices.find((item) => item.slug === equipment)
+  // The choices for the filter, and the one chosen (none when the address names no known genre).
+  const choices = (await payload.find({ collection: 'genres', sort: 'name', depth: 0, limit: 100 })).docs
+  const chosen = choices.find((item) => item.slug === genre)
   const festivals = (
     await payload.find({
       collection: 'clinics',
-      where: chosen ? { equipment: { in: [chosen.id] } } : {},
+      where: chosen ? { genres: { in: [chosen.id] } } : {},
       sort: 'name',
       depth: 0,
       limit: 100,
@@ -51,9 +50,9 @@ export default async function FestivalsPage({ searchParams }: Props = {}) {
 
       <form method="get" className="flex flex-wrap items-end gap-3">
         <div className="grid gap-2">
-          <Label htmlFor="equipment">Equipment</Label>
-          <NativeSelect id="equipment" name="equipment" defaultValue={chosen?.slug ?? ''}>
-            <NativeSelectOption value="">Any equipment</NativeSelectOption>
+          <Label htmlFor="genre">Genre</Label>
+          <NativeSelect id="genre" name="genre" defaultValue={chosen?.slug ?? ''}>
+            <NativeSelectOption value="">Any genre</NativeSelectOption>
             {choices.map((item) => (
               <NativeSelectOption key={item.id} value={item.slug}>
                 {item.name}
@@ -66,7 +65,7 @@ export default async function FestivalsPage({ searchParams }: Props = {}) {
 
       {/* role="status": a screen reader reads out how many festivals the filter left. */}
       <p role="status" className="font-semibold">
-        {chosen ? `Festivals with ${chosen.name}: ${festivals.length}` : `All festivals: ${festivals.length}`}
+        {chosen ? `${chosen.name} festivals: ${festivals.length}` : `All festivals: ${festivals.length}`}
       </p>
 
       {festivals.length === 0 && !chosen ? (

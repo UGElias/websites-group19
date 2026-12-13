@@ -27,13 +27,6 @@ export const slug: Field = {
   },
 }
 
-export const day: Field = {
-  name: 'day',
-  type: 'select',
-  required: true,
-  options: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-}
-
 export const startTime: Field = {
   name: 'startTime',
   type: 'text',
@@ -43,14 +36,7 @@ export const startTime: Field = {
   },
 }
 
-export const price: Field = {
-  name: 'price',
-  type: 'number',
-  required: true,
-  min: 0,
-}
-
-// Places and group sizes count people or bicycles, so 1.5 or 0 makes no sense.
+// Places and group sizes count people, so 1.5 or 0 makes no sense.
 export const positiveInteger: NumberFieldSingleValidation = (value) => {
   if (Number.isInteger(value) && Number(value) > 0) {
     return true
