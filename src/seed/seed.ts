@@ -1,4 +1,4 @@
-// The seed: puts the SoundGate example content into a new site's database, so the site has real
+// The seed: puts SoundGate's first content into a new site's database, so the site has real
 // pages and images to show from its very first day.
 //
 // It adds the example content ONCE PER DATABASE. After a run that finished without an error, it notes
@@ -17,8 +17,8 @@
 // The first editor account (from FIRST_ADMIN_EMAIL and FIRST_ADMIN_PASSWORD) is a separate step that
 // runs first, on every run: it is created only when no editor exists yet (src/seed/run.ts).
 //
-// It creates no clinic, no time slots and no bookings: a later exercise in the course asks you to add
-// the clinic yourself in /admin.
+// It creates no festivals, no time slots and no bookings: editors add festivals and their days
+// themselves in /admin.
 //
 // To replace the example with your own content:
 // - before your first deploy: change the facts in src/content/campus-cycle.ts and the page texts
@@ -30,7 +30,7 @@
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { CollectionSlug, Payload, Where } from 'payload'
-import { CAMPUS_CYCLE, MADE_UP_DATA_NOTICE } from '../content/campus-cycle'
+import { SITE_FACTS, MADE_UP_DATA_NOTICE } from '../content/campus-cycle'
 import { PlainError } from '../lib/plainError'
 import { richText } from './richText'
 
@@ -88,12 +88,12 @@ export const PAGES = [
   {
     title: 'SoundGate',
     slug: 'home',
-    // No word about the clinic's times here: it is not in the seed, and until you add it the home page
-    // says "The stages open soon".
+    // No festival dates here: festivals are not in the seed, and until an editor adds one the home
+    // page says "The first festivals are announced soon".
     intro:
-      'SoundGate is the seller of festival tickets. Buy your festival ticket here.',
-    // No body: everything else on the home page comes from its own record: the clinic, and the pricing
-    // rule from the Site facts global.
+      'Discover music festivals all over Belgium, compare them and book your ticket in one place.',
+    // No body: everything else on the home page comes from its own record: the newest festival, and
+    // the pricing rule from the Site facts global.
   },
   {
     title: 'About SoundGate',
@@ -102,12 +102,12 @@ export const PAGES = [
     body: richText([
       {
         paragraph:
-          'SoundGate is a fictional festival ticket seller.',
+          'SoundGate brings music festivals from all over Belgium together on one site. SoundGate and its festivals are made up: this is a practice project.',
       },
-      { heading: 'Checks and repairs' },
-      // No times here: the clinic's own page shows them from its record, once it is open.
+      { heading: 'Booking a ticket' },
+      // No dates here: each festival's own page shows its days from its record.
       {
-        paragraph: 'Bring your bicycle for a check or a repair. When the repair clinic is open, you first book a time slot on its page.',
+        paragraph: 'Choose a festival, then book a ticket for one of its days on its page. A day that is sold out cannot be booked.',
       },
       { heading: 'Where to find us' },
       // A link, not the address: the Contact page shows the place from the Site facts global.
@@ -127,7 +127,7 @@ export const PAGES = [
   {
     title: 'Contact',
     slug: 'contact',
-    intro: 'Questions about the repair clinic? Send us an e-mail.',
+    intro: 'Questions about a festival or your ticket? Send us an e-mail.',
     // Prose only: the Contact page shows the e-mail address and the place from the Site facts global.
     body: richText([
       { paragraph: 'There is no contact form on this site: send an e-mail instead.' },
@@ -147,7 +147,7 @@ export const PAGES = [
       { heading: 'What the booking form saves' },
       {
         paragraph:
-          'When you book a time slot, the site saves your name, your e-mail address, the time slot you chose and your note, if you wrote one. It saves them to hold your place.',
+          'When you book a ticket, the site saves your name, your e-mail address, the festival day you chose, your group size and your note, if you gave them. It saves them to hold your ticket.',
       },
       { heading: 'Who can see it' },
       {
@@ -281,7 +281,7 @@ export async function seed(
   } else {
     await payload.updateGlobal({
       slug: 'site-facts',
-      data: { pricingRule: CAMPUS_CYCLE.pricingRule, place: CAMPUS_CYCLE.place, email: CAMPUS_CYCLE.email },
+      data: { pricingRule: SITE_FACTS.pricingRule, place: SITE_FACTS.place, email: SITE_FACTS.email },
       overrideAccess: true,
     })
     result.created += 1

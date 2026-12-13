@@ -1,7 +1,7 @@
-// The home page. It shows what a user comes to do: book the repair clinic. Everything on it comes from
-// the records editors keep in /admin (the home page's title and intro, the clinic, and the pricing rule
-// in the Site facts global), never from a copy typed here, so a fact changed in /admin is right on
-// every page at once.
+// The home page. It shows what a user comes to do: find a festival and book a ticket. Everything on
+// it comes from the records editors keep in /admin (the home page's title and intro, the festival,
+// and the pricing rule in the Site facts global), never from a copy typed here, so a fact changed in
+// /admin is right on every page at once.
 import { getPayload } from 'payload'
 import { ButtonLink } from '@/components/site/ButtonLink'
 import { Hero } from '@/components/site/Hero'
@@ -24,8 +24,8 @@ export default async function HomePage() {
   // One after the other, not all at once: simple to read, and quick enough for a page this small.
   const home = (await payload.find({ collection: 'pages', where: { slug: { equals: 'home' } }, limit: 1 })).docs[0]
   const picture = (await payload.find({ collection: 'media', where: { filename: { contains: HOME_IMAGE } }, limit: 1 })).docs[0]
-  // The newest clinic: the one a user can book now.
-  const clinic = (await payload.find({ collection: 'clinics', sort: '-createdAt', depth: 0, limit: 1 })).docs[0]
+  // The newest festival: the one a user can book now. (Festivals are stored in `clinics`.)
+  const festival = (await payload.find({ collection: 'clinics', sort: '-createdAt', depth: 0, limit: 1 })).docs[0]
   // The facts several pages share, such as the pricing rule (src/globals/SiteFacts.ts).
   const facts = await payload.findGlobal({ slug: 'site-facts', depth: 0 })
 
@@ -36,26 +36,26 @@ export default async function HomePage() {
         text={home?.intro}
         image={imageFrom(picture)}
         actions={
-          <ButtonLink href={clinic ? `/rooms/${clinic.slug}` : '/rooms'} size="lg">
-            Rooms
+          <ButtonLink href="/festivals" size="lg">
+            Festivals
           </ButtonLink>
         }
       />
 
-      <section aria-labelledby="clinic" className="grid gap-block">
+      <section aria-labelledby="next-festival" className="grid gap-block">
         <div className="framed grid content-start gap-4 p-6 offset-coral sm:p-8">
-          <Badge tone="coral">Practise here</Badge>
-          <h2 id="clinic" className="text-2xl">Rooms</h2>
-          {clinic ? (
+          <Badge tone="coral">Book now</Badge>
+          <h2 id="next-festival" className="text-2xl">Festivals coming soon</h2>
+          {festival ? (
             <>
-              <p className="font-semibold">{clinic.name} · {formatWhen(clinic)}</p>
-              <p>{clinic.summary}</p>
-              <ButtonLink href={`/rooms/${clinic.slug}`} className="w-fit">Book a time slot</ButtonLink>
+              <p className="font-semibold">{festival.name} · {formatWhen(festival)}</p>
+              <p>{festival.summary}</p>
+              <ButtonLink href={`/festivals/${festival.slug}`} className="w-fit">Book a ticket</ButtonLink>
             </>
           ) : (
             <>
-              <p className="font-semibold">The stages open soon</p>
-              <p>When they open, you can book an hour here for your group.</p>
+              <p className="font-semibold">The first festivals are announced soon</p>
+              <p>When they are, you can book your ticket here.</p>
             </>
           )}
         </div>

@@ -1,5 +1,5 @@
-// One piece of equipment, /equipment/<slug>: the other side of the many-to-many. It lists every room
-// that has it, read through the join on equipment (src/collections/Equipment.ts).
+// One piece of equipment, /equipment/<slug>: the other side of the many-to-many. It lists every
+// festival that has it, read through the join on equipment (src/collections/Equipment.ts).
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -32,12 +32,12 @@ export default async function EquipmentPage({ params }: Props) {
   return (
     <div className="grid gap-block pb-6">
       <PageTitle title={equipment.name} intro={equipment.description} />
-      <section aria-labelledby="rooms" className="grid gap-3 px-6 sm:px-10 lg:px-14">
-        <h2 id="rooms" className="text-2xl">{rooms.length === 0 ? 'No room has this yet' : `Rooms with ${equipment.name}`}</h2>
+      <section aria-labelledby="festivals" className="grid gap-3 px-6 sm:px-10 lg:px-14">
+        <h2 id="festivals" className="text-2xl">{rooms.length === 0 ? 'No festival has this yet' : `Festivals with ${equipment.name}`}</h2>
         <ul className="grid gap-1">
           {rooms.map((room) => (
             <li key={room.id}>
-              <Link href={`/rooms/${room.slug}`}>{room.name}</Link>
+              <Link href={`/festivals/${room.slug}`}>{room.name}</Link>
             </li>
           ))}
         </ul>

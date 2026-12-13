@@ -1,5 +1,5 @@
 // "My bookings", /account: the page of the optional members' area (src/lib/membersArea.ts) where a
-// logged-in member sees the room bookings they made while logged in, and can log out. While
+// logged-in member sees the tickets they booked while logged in, and can log out. While
 // the area is off it does not exist: it answers with the 404 page. Without a member's log-in it sends
 // the user to /account/login.
 //
@@ -41,7 +41,7 @@ export default async function AccountPage() {
     user: { ...member, collection: 'members' },
   })
   const slotIds = bookings.docs.map((booking) => booking.timeSlot).filter((id): id is number => typeof id === 'number')
-  // Each slot's time and clinic (public content), the clinic with its name and address only.
+  // Each slot's time and festival (public content), the festival with its name and address only.
   const slots = slotIds.length === 0
     ? []
     : (await payload.find({
@@ -68,7 +68,7 @@ export default async function AccountPage() {
         {rows.length === 0 ? (
           <Notice label="No bookings yet">
             <p>Bookings you make while logged in show up here.</p>
-            <ButtonLink href="/rooms" variant="secondary" className="mt-2 w-fit">Book an hour in a room</ButtonLink>
+            <ButtonLink href="/festivals" variant="secondary" className="mt-2 w-fit">Book a festival ticket</ButtonLink>
           </Notice>
         ) : (
           <ul aria-label="Your bookings" className="grid gap-4">
@@ -84,7 +84,7 @@ export default async function AccountPage() {
                   </p>
                   {clinic && (
                     <p className="min-w-0 [overflow-wrap:anywhere]">
-                      <Link href={`/rooms/${clinic.slug}`}>{clinic.name}</Link>
+                      <Link href={`/festivals/${clinic.slug}`}>{clinic.name}</Link>
                     </p>
                   )}
                 </li>

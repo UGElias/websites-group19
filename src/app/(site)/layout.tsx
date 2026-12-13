@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   // after it (src/content/campus-cycle.ts, SITE_TITLE).
   title: SITE_TITLE,
   description:
-    'SoundGate: Selling festival tickets. A fictional example site for the course Building better websites.',
+    'SoundGate: discover and book music festivals in Belgium. A made-up site for the course Building better websites.',
 }
 
 export default function SiteLayout({ children }: { children: ReactNode }) {

@@ -6,7 +6,7 @@ import path from 'node:path'
 import { renderToString } from 'react-dom/server'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import type { Payload } from 'payload'
-import { CAMPUS_CYCLE, SITE_NAME } from '../../src/content/campus-cycle'
+import { SITE_FACTS, SITE_NAME } from '../../src/content/campus-cycle'
 import { PAGES, seed } from '../../src/seed/seed'
 import { EXAMPLE } from '../setup/example'
 import { forgetExampleAdded, getTestPayload, resetCollections, resetSiteFacts } from '../setup/payload'
@@ -24,7 +24,7 @@ import HomePage from '../../src/app/(site)/page'
 import PlainPage, { generateMetadata } from '../../src/app/(site)/[slug]/page'
 import DeeperAddress from '../../src/app/(site)/[slug]/[...rest]/page'
 import ContactPage, { generateMetadata as contactMetadata } from '../../src/app/(site)/contact/page'
-import ClinicsPage from '../../src/app/(site)/rooms/page'
+import ClinicsPage from '../../src/app/(site)/festivals/page'
 import NotFound from '../../src/app/(site)/not-found'
 import { Header } from '../../src/components/site/Header'
 import { Footer } from '../../src/components/site/Footer'
@@ -80,7 +80,7 @@ describe('the public pages', () => {
     expect(page).toContain('The repair clinic opens soon')
     expect(page).not.toContain('href="/clinics/')
     // The pricing rule comes from the Site facts global.
-    expect(page).toContain(CAMPUS_CYCLE.pricingRule)
+    expect(page).toContain(SITE_FACTS.pricingRule)
   })
 
   it.runIf(EXAMPLE.workshops)('home: the way to the workshops, each with its price and day, and the topics as quick links', async () => {
@@ -104,10 +104,10 @@ describe('the public pages', () => {
       })
       const home = html(await HomePage())
       expect(home).toContain('Parts cost extra (changed by an editor).')
-      expect(home).not.toContain(CAMPUS_CYCLE.pricingRule)
+      expect(home).not.toContain(SITE_FACTS.pricingRule)
       const contact = html(await ContactPage())
       expect(contact).toContain('href="mailto:workshops@changed.example"')
-      expect(contact).not.toContain(CAMPUS_CYCLE.email)
+      expect(contact).not.toContain(SITE_FACTS.email)
     } finally {
       await p.updateGlobal({
         slug: 'site-facts',
@@ -124,8 +124,8 @@ describe('the public pages', () => {
     expect(page).toContain(seeded('contact').intro)
     // The labelled list, without its classes: the e-mail address as a link, then the place.
     const list = page.replace(/ class="[^"]*"/g, '')
-    expect(list).toContain(`<dt>E-mail</dt><dd><a href="mailto:${CAMPUS_CYCLE.email}">${CAMPUS_CYCLE.email}</a></dd>`)
-    expect(list).toContain(`<dt>Place</dt><dd>${CAMPUS_CYCLE.place}</dd>`)
+    expect(list).toContain(`<dt>E-mail</dt><dd><a href="mailto:${SITE_FACTS.email}">${SITE_FACTS.email}</a></dd>`)
+    expect(list).toContain(`<dt>Place</dt><dd>${SITE_FACTS.place}</dd>`)
     expect(await tabTitle(contactMetadata())).toBe(`${seeded('contact').title} · ${SITE_NAME}`)
   })
 
@@ -227,7 +227,7 @@ describe('the public pages', () => {
     const footer = html(<Footer />)
     expect(footer).not.toMatch(/[\w.+-]+@[\w-]+\.[\w.-]+/)
     expect(footer).not.toContain('mailto:')
-    expect(footer).not.toContain(CAMPUS_CYCLE.place)
+    expect(footer).not.toContain(SITE_FACTS.place)
     expect(footer).toContain('href="/contact"')
     expect(footer).toContain('href="/privacy"')
   })
