@@ -74,7 +74,19 @@ export default async function FestivalsPage({ searchParams }: Props = {}) {
         Or browse the festivals <Link href="/genres">by genre</Link> or <Link href="/locations">by location</Link>.
       </p>
 
-      <form method="get" aria-label="Filter festivals" className="grid gap-4">
+      {/* The key is the filters in the address. "Clear filters", Back and a filter link all open this
+          page without loading it again, and React would keep the old form: its lists would still
+          show the old choices (defaultValue only counts the first time). A new key makes React build
+          the form again, so the lists always show what the address asks for.
+          autoComplete off: after Back, the browser itself would put back the choices last made in the
+          lists, which may not be the filters the address (and so the list) shows. */}
+      <form
+        key={`${filters.genre}|${filters.location}|${filters.month}|${filters.maxPrice ?? ''}`}
+        method="get"
+        autoComplete="off"
+        aria-label="Filter festivals"
+        className="grid gap-4"
+      >
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div className="grid gap-2">
             <Label htmlFor="genre">Genre</Label>
