@@ -161,10 +161,29 @@ export const PAGES = [
         paragraph:
           'When you send a form, the site keeps a scrambled code made from your internet (IP) address, for one hour, to stop anyone who sends forms too often. The address itself is not stored.',
       },
+      // Analytics and the map are services of other companies, so the page names them, says what
+      // reaches them, and links to their own privacy policy (docs/decisions/analytics.md and
+      // integration.md hold the facts and the dates they were read on).
+      { heading: 'Counting visits' },
+      {
+        paragraph: [
+          'The site counts page views with Vercel Web Analytics, to learn which pages are used. It records the page, the page you came from, your country and city, and your browser, device and operating system, but not your name or your internet (IP) address. A visit is recognised by a code made from your request, which is thrown away after 24 hours. Vercel says it uses no third-party cookies. See ',
+          { text: "Vercel's privacy page for Web Analytics", url: 'https://vercel.com/docs/analytics/privacy-policy' },
+          '.',
+        ],
+      },
+      { heading: 'The map on the Contact page' },
+      {
+        paragraph: [
+          'The Contact page shows a map from OpenStreetMap. When the map loads, openstreetmap.org receives your internet (IP) address, your browser and device, and the page that shows the map. Other pages do not load the map. See ',
+          { text: "the OpenStreetMap Foundation's privacy policy", url: 'https://osmfoundation.org/wiki/Privacy_Policy' },
+          '.',
+        ],
+      },
       { heading: 'Cookies' },
       {
         paragraph:
-          'This site sets cookies only for people who log in, such as an editor in /admin: one to keep them logged in, and one that remembers the look they chose for /admin.',
+          'This site itself sets cookies only for people who log in, such as an editor in /admin: one to keep them logged in, and one that remembers the look they chose for /admin. The map on the Contact page comes from openstreetmap.org, which follows its own privacy policy.',
       },
       { heading: 'A practice project' },
       { paragraph: MADE_UP_DATA_NOTICE },
