@@ -34,7 +34,7 @@ describe('the content model', () => {
     const clinic = await p.create({ collection: 'clinics', data: clinicData })
     const slot = await p.create({ collection: 'timeSlots', data: { clinic: clinic.id, startsAt: '2026-10-10T13:00:00Z', places: 2 } })
     const booking = await p.create({ collection: 'bookings', data: { timeSlot: slot.id, name: 'Test', email: 'test@campuscycle.example' } })
-    await expect(p.delete({ collection: 'clinics', id: clinic.id })).rejects.toThrow('This clinic still has time slots. Open Time Slots and move each one to another clinic or delete it (move or delete a slot\'s bookings first). Then delete the clinic.')
+    await expect(p.delete({ collection: 'clinics', id: clinic.id })).rejects.toThrow("This festival still has time slots. Open Time Slots and move each one to another festival or delete it (move or delete a slot's bookings first). Then delete the festival.")
     await expect(p.delete({ collection: 'timeSlots', id: slot.id })).rejects.toThrow('This time slot still has bookings. Open Bookings and move each one to another time slot or delete it, then delete the time slot.')
     await p.delete({ collection: 'bookings', id: booking.id })
     await p.delete({ collection: 'timeSlots', id: slot.id })

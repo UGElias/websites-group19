@@ -103,7 +103,9 @@ event's page (`/events/<slug>`), which shows the seats left and the reservation 
 
 | Page | Address | Its job | Leads to |
 | --- | --- | --- | --- |
-| Home | ### | Basic info+quick link to available bookings | rooms, about, contact |
+| Home | `/` | What SoundGate is, and the festival coming up | festivals, about, contact |
+| Festivals | `/festivals` | The list of festivals, with a filter in the address | each festival's page |
+| A festival | `/festivals/<slug>` | The festival, its days and the tickets left, and the booking form | the confirmation |
 
 | Page that does not count | Address |
 | --- | --- |
@@ -123,16 +125,16 @@ users use, and give your reason where a choice was not obvious.
 
 </td></tr></table>
 
-- **The words in our main menu:** 'Company Name', Possible rooms, Good to know (not correct yet)
-- **Why users will understand these words:** It is clear that different stages would have certain differences
+- **The words in our main menu:** Home, Festivals, Opening hours, About, Contact. (Opening hours is still to be decided.)
+- **Why users will understand these words:** "Festivals" names what the site is about; we dropped "Rooms", which came from the starter and did not fit a festival site.
 
 ## Each user task, step by step
 
 **Tasks after Hand In 2** 
-Task: Book one of two stages
-1. On the home page, the user chooses "Rooms" in the menu.
-2. The user selects one of the stages, divided by music genre
-3. The user selects a time slot (there currently is only one)
+Task 1: book a ticket for a festival day
+1. On the home page, the user chooses "Festivals" in the menu.
+2. The festivals list shows each festival. The user opens one and chooses "Book a ticket".
+3. The festival's page shows its days with the tickets left. The user chooses a day.
 4. The user fills in their name, email address, group size (optional), and can fill in a note (optional)
 5. The user presses "Book this slot"
 6. The site gives a confirmation of the booking

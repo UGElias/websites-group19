@@ -1,9 +1,9 @@
 'use client'
 
-// The last safety net for a clinic's pages (/rooms/<slug> and its confirmation): Next.js shows this
-// instead of the page when something unexpected goes wrong while the page is made, for example when
-// the database cannot be reached. It must run in the browser ('use client'), because its button works
-// there.
+// The last safety net for a festival's pages (/festivals/<slug> and its confirmation): Next.js shows
+// this instead of the page when something unexpected goes wrong while the page is made, for example
+// when the database cannot be reached. It must run in the browser ('use client'), because its
+// button works there.
 //
 // The booking form handles its own problems (BookingForm.tsx); this page is for everything else.
 import { PageTitle } from '@/components/site/PageTitle'
@@ -19,17 +19,17 @@ type ErrorPageProps = {
   retry: () => void
 }
 
-export default function ClinicError({ retry }: ErrorPageProps) {
+export default function FestivalError({ retry }: ErrorPageProps) {
   return (
     <div className="pb-6">
       <PageTitle
         title="This page could not be shown"
-        intro="Something went wrong while showing this page. Try again, or go back to all rooms."
+        intro="Something went wrong while showing this page. Try again, or go back to all festivals."
         tone="yellow"
       />
       <div className="flex flex-wrap gap-3">
         <Button type="button" onClick={() => retry()}>Try again</Button>
-        <ButtonLink href="/rooms" variant="secondary">All rooms</ButtonLink>
+        <ButtonLink href="/festivals" variant="secondary">All festivals</ButtonLink>
       </div>
     </div>
   )

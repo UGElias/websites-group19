@@ -1,10 +1,10 @@
 // What the booking form and the clinic pages show when something goes wrong: the box at the top of the
-// form (BookingProblem) for each kind of answer, and the clinic pages' last safety net (error.tsx).
+// form (BookingProblem) for each kind of answer, and the festival pages' last safety net (error.tsx).
 import { createElement, isValidElement, type ReactNode } from 'react'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 import { BookingProblem } from '../../src/components/site/BookingProblem'
-import ClinicError from '../../src/app/(site)/rooms/[slug]/error'
+import FestivalError from '../../src/app/(site)/festivals/[slug]/error'
 
 const FULL = 'This slot is full. Choose another time.'
 const values = { timeSlot: '', name: 'Test Person', email: 'test@campuscycle.example', note: '' }
@@ -44,7 +44,7 @@ describe('the box at the top of the booking form', () => {
   })
 })
 
-describe("the clinic pages' last safety net (error.tsx)", () => {
+describe("the festival pages' last safety net (error.tsx)", () => {
   // The button inside the page: the first element in the tree that has an onClick.
   function findClick(node: ReactNode): (() => void) | undefined {
     if (!isValidElement(node)) return Array.isArray(node) ? node.map(findClick).find(Boolean) : undefined
@@ -52,19 +52,19 @@ describe("the clinic pages' last safety net (error.tsx)", () => {
     return props.onClick ?? findClick(props.children)
   }
 
-  it('says what happened in plain words, offers Try again and a way to all repair clinics', () => {
-    const page = ClinicError({ error: new Error('secret detail'), retry: () => undefined })
+  it('says what happened in plain words, offers Try again and a way to all festivals', () => {
+    const page = FestivalError({ error: new Error('secret detail'), retry: () => undefined })
     const html = text(renderToString(page))
     expect(html).toMatch(/<h1[^>]*>This page could not be shown<\/h1>/)
-    expect(html).toContain('Something went wrong while showing this page. Try again, or go back to all repair clinics.')
+    expect(html).toContain('Something went wrong while showing this page. Try again, or go back to all festivals.')
     expect(html).toMatch(/<button[^>]*>Try again<\/button>/)
-    expect(html).toMatch(/<a[^>]*href="\/clinics"[^>]*>All repair clinics<\/a>/)
+    expect(html).toMatch(/<a[^>]*href="\/festivals"[^>]*>All festivals<\/a>/)
     expect(html).not.toContain('secret detail')
   })
 
   it('"Try again" asks for the page again', () => {
     const retry = vi.fn()
-    findClick(ClinicError({ error: new Error('x'), retry }))?.()
+    findClick(FestivalError({ error: new Error('x'), retry }))?.()
     expect(retry).toHaveBeenCalledTimes(1)
   })
 })

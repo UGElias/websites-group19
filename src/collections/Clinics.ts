@@ -3,10 +3,12 @@ import { publicContent } from '../access'
 import { checkUniqueSlug, preventDependentDeletion } from '../lib/modelIntegrity'
 import { day, slug, startTime } from './fields'
 
-// The Saturday repair clinic: when and where it happens. Its bookable times are in Time Slots.
+// A festival: when it happens and what it is about. Its bookable times are in Time Slots.
+// The slug stays `clinics`: renaming a collection's slug needs a migration, and the course's checks
+// read this name. Editors see "Festivals" in /admin, from the labels below.
 export const Clinics: CollectionConfig = {
   slug: 'clinics',
-    labels: { singular: 'Room', plural: 'Rooms' },
+  labels: { singular: 'Festival', plural: 'Festivals' },
   admin: {
     useAsTitle: 'name',
   },
@@ -17,7 +19,7 @@ export const Clinics: CollectionConfig = {
       preventDependentDeletion(
         'timeSlots',
         'clinic',
-        'This clinic still has time slots. Open Time Slots and move each one to another clinic or delete it (move or delete a slot\'s bookings first). Then delete the clinic.',
+        "This festival still has time slots. Open Time Slots and move each one to another festival or delete it (move or delete a slot's bookings first). Then delete the festival.",
       ),
     ],
   },
@@ -46,16 +48,18 @@ export const Clinics: CollectionConfig = {
         description: 'If your course gave you a personal code for warm-up 4, put it in this summary.',
       },
     },
-    // Add new clinic fields here, above the time slots list, so they also show above it in /admin.
-        { name: 'equipment', type: 'relationship', relationTo: 'equipment', hasMany: true },
+    // Add new festival fields here, above the time slots list, so they also show above it in /admin.
+    // Many-to-many: a festival has many pieces of equipment, and one piece is in many festivals.
+    // Stored here; Equipment shows the other side with a join.
+    { name: 'equipment', type: 'relationship', relationTo: 'equipment', hasMany: true },
     {
       name: 'capacity',
       type: 'number',
       min: 1,
       admin: { description: 'Capacity left in the timeslot.' },
     },
-    // The reverse side (a join) of the one-to-many: one clinic has many time slots. The link is stored
-    // once, in each time slot's "clinic" field.
+    // The reverse side (a join) of the one-to-many: one festival has many time slots. The link is
+    // stored once, in each time slot's "clinic" field.
     {
       name: 'timeSlots',
       type: 'join',

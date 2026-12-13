@@ -1,5 +1,11 @@
 import type { CollectionConfig } from 'payload'
-import { editorsOnly, editorsOnlyField, editorsOrOwnBookingField, editorsOrOwnBookings, nobody } from '../access'
+import {
+  editorsOnly,
+  editorsOnlyField,
+  editorsOrOwnBookingField,
+  editorsOrOwnBookings,
+  nobody,
+} from '../access'
 import { membersAreaOn } from '../lib/membersArea'
 import { requireExistingRelation } from '../lib/modelIntegrity'
 import { checkPlaces } from '../tasks/book-slot/capacity'
@@ -9,8 +15,9 @@ import { checkPlaces } from '../tasks/book-slot/capacity'
 // one place.
 export const SLOT_GONE_MESSAGE = 'This time slot no longer exists. Choose another time slot.'
 
-// One user's booking for one clinic time slot. It holds a name and an e-mail address, so it is private:
-// only editors can see it (and, when the optional members' area is on, the member who made it).
+// One user's booking for one time slot of a festival. It holds a name and an e-mail address, so it
+// is private: only editors can see it (and, when the optional members' area is on, the member who
+// made it).
 export const Bookings: CollectionConfig = {
   slug: 'bookings',
   admin: {
@@ -39,7 +46,7 @@ export const Bookings: CollectionConfig = {
       relationTo: 'timeSlots',
       required: true,
       admin: {
-        description: 'The clinic time slot this booking is for.',
+        description: 'The festival time slot this booking is for.',
       },
     },
     {
@@ -57,7 +64,7 @@ export const Bookings: CollectionConfig = {
       type: 'textarea',
     },
     // Add new booking fields here.
-        { name: 'groupSize', label: 'Group size', type: 'number', min: 1, max: 40 },
+    { name: 'groupSize', label: 'Group size', type: 'number', min: 1, max: 40 },
 
     // The optional members' area (src/lib/membersArea.ts): the member who was logged in when they
     // booked. Only the booking form's server code fills it in, from the log-in cookie, never from what

@@ -311,7 +311,7 @@ export interface TimeSlot {
   clinic: number | Clinic;
   startsAt: string;
   /**
-   * How many bicycles can be booked in this time slot. The clinic takes 2.
+   * How many people can book this time slot.
    */
   places: number;
   label?: string | null;
@@ -330,7 +330,7 @@ export interface TimeSlot {
 export interface Booking {
   id: number;
   /**
-   * The clinic time slot this booking is for.
+   * The festival time slot this booking is for.
    */
   timeSlot: number | TimeSlot;
   name: string;
@@ -698,7 +698,7 @@ export interface SiteFact {
    */
   pricingRule: string;
   /**
-   * Where the clinic is. Shown on the Contact page and on the clinic page.
+   * Where SoundGate is. Shown on the Contact page and on each festival page.
    */
   place: string;
   /**

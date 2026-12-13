@@ -1,7 +1,7 @@
 // The Contact page. This folder wins over [slug] for /contact, so this file shows it.
 // It is the Contact record from the Pages collection, shown like every plain page, plus the e-mail
 // address and the place from the Site facts global: both are kept once, in /admin, and change here
-// (and on the workshop pages) the moment an editor saves them.
+// (and on the festival pages) the moment an editor saves them.
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
