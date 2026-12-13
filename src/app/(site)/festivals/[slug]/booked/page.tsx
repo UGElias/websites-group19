@@ -127,7 +127,7 @@ export default async function BookedPage({ params, searchParams }: Props) {
           <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2">
             <dt className="text-ink-soft">Festival</dt>
             <dd className="min-w-0 font-semibold [overflow-wrap:anywhere]">{festival.name}</dd>
-            <dt className="text-ink-soft">Time</dt>
+            <dt className="text-ink-soft">Day</dt>
             <dd className="font-semibold">{formatSlotTime(slot.startsAt)}</dd>
             {location && (
               <>

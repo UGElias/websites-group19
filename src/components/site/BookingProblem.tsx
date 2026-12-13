@@ -14,7 +14,7 @@ export function BookingProblem({ result }: { result: Failure }) {
       // Not "Not saved": the booking may have reached the server and been saved.
       <Notice tone="error" label="Not confirmed" role="alert">
         <p className="font-semibold">We could not reach the server, so we cannot say whether your booking was saved.</p>
-        <p>{'Check your internet connection and press "Book this slot" again. You will not be booked twice.'}</p>
+        <p>{'Check your internet connection and press "Book my ticket" again. You will not be booked twice.'}</p>
       </Notice>
     )
   }

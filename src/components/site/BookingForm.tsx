@@ -1,7 +1,7 @@
 'use client'
 
 // What this is: the clinic's booking form: choose a time, give a name and an e-mail address, add a
-// note if you like, and press "Book this slot". It runs in the browser ('use client'), so it can show
+// note if you like, and press "Book my ticket". It runs in the browser ('use client'), so it can show
 // "Saving your booking…" while the server works and point at the problems when a booking was not
 // saved. The checks and the save happen on the server: src/tasks/book-slot/ (see its README.md).
 //

@@ -7,12 +7,12 @@ import { lockTimeSlot } from '../../lib/slotLock'
 import { PLACES } from './places'
 
 // The booking form shows this message as it is, next to the time slots.
-export const FULL_MESSAGE = 'This slot is full. Choose another time.'
+export const FULL_MESSAGE = 'This day is sold out. Choose another day.'
 
 /**
  * Stops a booking when its slot is full, on a new booking and on a change to an existing one.
  *
- * WHY the lock: two people can press "Book this slot" for the last place at the same moment. Both
+ * WHY the lock: two people can press "Book my ticket" for the last place at the same moment. Both
  * would count one free place and both would be saved. The lock makes the second save wait until the
  * first one has finished; then it counts again, sees the slot is full, and is refused.
  */

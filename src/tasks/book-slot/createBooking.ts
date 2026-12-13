@@ -49,7 +49,7 @@ export const FORM_USED_MESSAGE = 'This form already saved a booking. Reload the 
 // (src/collections/Bookings.ts keeps the text).
 export { SLOT_GONE_MESSAGE }
 // The chosen time started while the user was filling in the form.
-export const STARTED_MESSAGE = 'This time has already started. Choose a later time.'
+export const STARTED_MESSAGE = 'This festival day has already started. Choose a later day.'
 
 // A field's text from the form, without spaces at either end ('' when it is missing).
 function read(formData: FormData, name: string): string {
@@ -99,7 +99,7 @@ async function check(values: BookingValues, clinicSlug: string, { payload, now }
   // The time slot comes first, as it does in the form.
   const slotId = Number(values.timeSlot)
   if (!values.timeSlot) {
-    errors.timeSlot = 'Choose a time.'
+    errors.timeSlot = 'Choose a day.'
   } else {
     const clinic = (await payload.find({ collection: 'clinics', where: { slug: { equals: clinicSlug } }, depth: 0, limit: 1, joins: false })).docs[0]
     const slot = Number.isInteger(slotId) && slotId > 0
@@ -107,7 +107,7 @@ async function check(values: BookingValues, clinicSlug: string, { payload, now }
       : null
     // depth: 0 gives the slot's clinic as a plain id.
     if (!clinic || !slot || slot.clinic !== clinic.id) {
-      errors.timeSlot = 'Choose one of the times on this page.'
+      errors.timeSlot = 'Choose one of the days on this page.'
     } else if (new Date(slot.startsAt) <= now) {
       errors.timeSlot = STARTED_MESSAGE
     }

@@ -1,6 +1,6 @@
 'use server'
 
-// The booking form's server function: what runs on the server when a user presses "Book this slot".
+// The booking form's server function: what runs on the server when a user presses "Book my ticket".
 // 'use server' at the top lets the form (BookingForm.tsx, which runs in the browser) call it. Every
 // function this file exports can be called that way, so it exports only this one.
 //

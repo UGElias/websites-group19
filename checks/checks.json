@@ -113,7 +113,7 @@
               "textIncludes": "This is a practice project: use made-up details; no one will contact you."
             }
           ],
-          "fix": "Keep the notice \"This is a practice project: use made-up details; no one will contact you.\" in the booking form, above the \"Book this slot\" button."
+          "fix": "Keep the notice \"This is a practice project: use made-up details; no one will contact you.\" in the booking form, above the \"Book my ticket\" button."
         }
       ]
     },

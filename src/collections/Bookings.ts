@@ -13,7 +13,7 @@ import { checkPlaces } from '../tasks/book-slot/capacity'
 // What the check below says when a booking's time slot is deleted while someone is booking it. The
 // booking form (src/tasks/book-slot/createBooking.ts) recognises it by this text, so keep it in this
 // one place.
-export const SLOT_GONE_MESSAGE = 'This time slot no longer exists. Choose another time slot.'
+export const SLOT_GONE_MESSAGE = 'This festival day no longer exists. Choose another day.'
 
 // One user's booking for one time slot of a festival. It holds a name and an e-mail address, so it
 // is private: only editors can see it (and, when the optional members' area is on, the member who
