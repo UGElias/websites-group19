@@ -20,7 +20,7 @@ export const MADE_UP_DATA_NOTICE = 'This is a practice project: use made-up deta
 export const BOOKING_CONFIRMATION = `Your booking is saved. ${MADE_UP_DATA_NOTICE}`
 export const NOT_CONFIRMED = [
   'We could not reach the server, so we cannot say whether your booking was saved.',
-  'Check your internet connection and press "Book this slot" again. You will not be booked twice.',
+  'Check your internet connection and press "Book my ticket" again. You will not be booked twice.',
 ]
 
 export function readFixture(): Fixture {
