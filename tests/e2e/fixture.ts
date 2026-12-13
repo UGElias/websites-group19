@@ -1,6 +1,6 @@
-// The browser checks' test clinic, made and removed through Payload's Local API (the seed adds no
-// clinic on purpose: W4 adds the first one). Playwright's global set-up runs this file before the
-// checks, and its global tear-down after them:
+// The browser checks' test clinic, made and removed through Payload's Local API (the checks make their
+// own, so they never depend on the seed's made-up festivals). Playwright's global set-up runs this
+// file before the checks, and its global tear-down after them:
 //   node --import tsx tests/e2e/fixture.ts create   (prints one line: E2E_FIXTURE=<json>)
 //   node --import tsx tests/e2e/fixture.ts remove
 //   node --import tsx tests/e2e/fixture.ts break   (the clinics table is renamed: every clinic page fails)
