@@ -1,6 +1,6 @@
 // What this is: one small helper, track(), that tells an analytics tool "a user just did this step".
 // The site calls it at the two key steps of its user tasks:
-//   - 'filter_used': a list page's filters were applied (none yet: your own list page can send it);
+//   - 'filter_used': the festivals list's filters were applied (src/app/(site)/festivals/page.tsx);
 //   - 'booking_saved': a booking was saved (src/app/(site)/festivals/[slug]/booked/page.tsx).
 //
 // NEXT_PUBLIC_ANALYTICS names the analytics tool (see .env.example). While it is not set, nothing is
