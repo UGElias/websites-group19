@@ -10,6 +10,9 @@ import Link from 'next/link'
 import { SITE_NAME } from '@/content/campus-cycle'
 
 const LINKS = [
+  // Two more ways into the festivals, on every page (the home page too): by the music, and by place.
+  { href: '/genres', label: 'Genres' },
+  { href: '/locations', label: 'Locations' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
   { href: '/privacy', label: 'Privacy' },
