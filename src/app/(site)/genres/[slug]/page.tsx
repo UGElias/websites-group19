@@ -41,7 +41,7 @@ export default async function GenrePage({ params }: Props) {
 
   return (
     <div className="pb-6">
-      <ParentLink href="/festivals" label="Festivals" current={genre.name} />
+      <ParentLink href="/genres" label="Genres" current={genre.name} />
       <PageTitle title={genre.name} intro={genre.description} className="mt-3 sm:mt-4" />
       <section aria-labelledby="festivals" className="mt-block grid gap-3">
         <h2 id="festivals" className="text-2xl">

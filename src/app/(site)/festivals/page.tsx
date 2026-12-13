@@ -3,6 +3,7 @@
 // (/festivals?genre=rock&maxPrice=50): it works without JavaScript, the Back button returns to it,
 // and a filtered list can be bookmarked or shared. The rules live in src/lib/festivalFilters.ts.
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { getPayload } from 'payload'
 import { ButtonLink } from '@/components/site/ButtonLink'
 import { FramedCard } from '@/components/site/FramedCard'
@@ -68,6 +69,10 @@ export default async function FestivalsPage({ searchParams }: Props = {}) {
         intro="Compare festivals by genre, place, month and price. Then open one to book a ticket for one of its days."
         image={imageFrom(picture)}
       />
+
+      <p>
+        Or browse the festivals <Link href="/genres">by genre</Link> or <Link href="/locations">by location</Link>.
+      </p>
 
       <form method="get" aria-label="Filter festivals" className="grid gap-4">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
