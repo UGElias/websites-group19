@@ -37,7 +37,8 @@ export default async function BookedPage({ params, searchParams }: Props) {
     await payload.find({
       collection: 'clinics',
       where: { slug: { equals: slug } },
-      depth: 0,
+      // depth: 1 gives the festival's location as a whole record, for "Where" below.
+      depth: 1,
       limit: 1,
       joins: false,
     })
@@ -92,8 +93,8 @@ export default async function BookedPage({ params, searchParams }: Props) {
     )
   }
 
-  // The place, from the Site facts global (src/globals/SiteFacts.ts), so the user knows where to go.
-  const facts = await payload.findGlobal({ slug: 'site-facts', depth: 0 })
+  // Where the festival takes place, so the user knows where to go (none while it has no location).
+  const location = typeof festival.location === 'object' ? festival.location : null
 
   // The optional members' area (src/lib/membersArea.ts): say that this booking is in the account, but
   // only to the member it belongs to. While the area is off this asks for nothing at all, and the page
@@ -128,10 +129,12 @@ export default async function BookedPage({ params, searchParams }: Props) {
             <dd className="min-w-0 font-semibold [overflow-wrap:anywhere]">{festival.name}</dd>
             <dt className="text-ink-soft">Time</dt>
             <dd className="font-semibold">{formatSlotTime(slot.startsAt)}</dd>
-            {facts.place && (
+            {location && (
               <>
-                <dt className="text-ink-soft">Place</dt>
-                <dd className="min-w-0 font-semibold [overflow-wrap:anywhere]">{facts.place}</dd>
+                <dt className="text-ink-soft">Where</dt>
+                <dd className="min-w-0 font-semibold [overflow-wrap:anywhere]">
+                  {location.name}, {location.city}
+                </dd>
               </>
             )}
           </dl>

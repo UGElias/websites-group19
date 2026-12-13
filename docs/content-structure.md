@@ -76,15 +76,20 @@ event's page lists its speakers, and each speaker's page lists their events.
 
 | Collection | Its fields |
 | --- | --- |
-| Equipment  | 'name' |
-| Bookings | timeslot, name, email, note, groupsize |
-
+| Festivals (`clinics`) | name, slug, start time, end time, summary, first day, last day, price of a day ticket, location, genres |
+| Festival days (`timeSlots`) | festival, starts at (the day and the hour the gates open), places (the tickets for that day) |
+| Bookings | festival day, name, e-mail address, note, group size |
+| Genres | name, slug, description |
+| Locations | name, slug, city |
 
 | Relation between | One-to-many or many-to-many |
 | --- | --- |
-| Pending: two collections | Pending: |
+| Festivals and festival days | One-to-many: a festival has many days; each day belongs to one festival |
+| Festival days and bookings | One-to-many: a day has many bookings; each booking is for one day |
+| Locations and festivals | One-to-many: a location hosts many festivals; each festival has one location |
+| Festivals and genres | Many-to-many: a festival has several genres, and a genre has several festivals |
 
-- **Our many-to-many:** DONE: the two collections, and the page that shows it from each side
+- **Our many-to-many:** festivals and genres. A festival's page (`/festivals/<slug>`) lists its genres; a genre's page (`/genres/<slug>`) lists its festivals.
 - **Our drawing:** TODO: the line that shows the picture
 
 ## Sitemap
@@ -106,6 +111,7 @@ event's page (`/events/<slug>`), which shows the seats left and the reservation 
 | Home | `/` | What SoundGate is, and the festival coming up | festivals, about, contact |
 | Festivals | `/festivals` | The list of festivals, with a filter in the address | each festival's page |
 | A festival | `/festivals/<slug>` | The festival, its days and the tickets left, and the booking form | the confirmation |
+| A genre | `/genres/<slug>` | The festivals of one genre (the other side of the many-to-many) | each festival's page |
 
 | Page that does not count | Address |
 | --- | --- |

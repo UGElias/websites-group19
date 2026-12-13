@@ -27,6 +27,9 @@ export function brusselsTime(startsAt: string | Date | null | undefined): string
 // the festivals collection is still called `clinics` (renaming it needs a migration).
 export const TimeSlots: CollectionConfig = {
   slug: 'timeSlots',
+  // Each time slot is one festival day: users book a ticket for it. The slug stays timeSlots, because the
+  // booking code and the course's checks use it; only the names editors see change.
+  labels: { singular: 'Festival day', plural: 'Festival days' },
   admin: {
     // Payload can only use a saved field as a record's title, so the edit page shows startsAt. The list
     // shows the friendlier 'When (Brussels time)' column instead.
@@ -64,6 +67,7 @@ export const TimeSlots: CollectionConfig = {
     // One-to-many: every time slot belongs to exactly one festival. Stored here.
     {
       name: 'clinic',
+      label: 'Festival',
       type: 'relationship',
       relationTo: 'clinics',
       required: true,
@@ -90,7 +94,7 @@ export const TimeSlots: CollectionConfig = {
       min: 1,
       validate: positiveInteger,
       admin: {
-        description: 'How many people can book this time slot.',
+        description: 'How many tickets this festival day has.',
       },
     },
     // Not stored: worked out from startsAt every time a time slot is read, for the list in /admin.

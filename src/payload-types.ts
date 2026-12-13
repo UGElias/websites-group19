@@ -74,7 +74,8 @@ export interface Config {
     clinics: Clinic;
     timeSlots: TimeSlot;
     bookings: Booking;
-    equipment: Equipment;
+    genres: Genre;
+    locations: Location;
     throttle: Throttle;
     members: Member;
     'payload-kv': PayloadKv;
@@ -89,8 +90,11 @@ export interface Config {
     timeSlots: {
       bookings: 'bookings';
     };
-    equipment: {
-      rooms: 'clinics';
+    genres: {
+      festivals: 'clinics';
+    };
+    locations: {
+      festivals: 'clinics';
     };
   };
   collectionsSelect: {
@@ -100,7 +104,8 @@ export interface Config {
     clinics: ClinicsSelect<false> | ClinicsSelect<true>;
     timeSlots: TimeSlotsSelect<false> | TimeSlotsSelect<true>;
     bookings: BookingsSelect<false> | BookingsSelect<true>;
-    equipment: EquipmentSelect<false> | EquipmentSelect<true>;
+    genres: GenresSelect<false> | GenresSelect<true>;
+    locations: LocationsSelect<false> | LocationsSelect<true>;
     throttle: ThrottleSelect<false> | ThrottleSelect<true>;
     members: MembersSelect<false> | MembersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -256,7 +261,6 @@ export interface Clinic {
    * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
    */
   slug: string;
-  day: 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Sunday';
   /**
    * Use the 24-hour clock, for example 18:30.
    */
@@ -269,11 +273,20 @@ export interface Clinic {
    * If your course gave you a personal code for warm-up 4, put it in this summary.
    */
   summary: string;
-  equipment?: (number | Equipment)[] | null;
   /**
-   * Capacity left in the timeslot.
+   * The first day of the festival.
    */
-  capacity?: number | null;
+  startDate?: string | null;
+  /**
+   * The last day of the festival. Leave it empty for a festival of one day.
+   */
+  endDate?: string | null;
+  /**
+   * The price of a ticket for one festival day, in euros. Only shown: nobody pays on this site.
+   */
+  price?: number | null;
+  location?: (number | null) | Location;
+  genres?: (number | Genre)[] | null;
   timeSlots?: {
     docs?: (number | TimeSlot)[];
     hasNextPage?: boolean;
@@ -284,9 +297,29 @@ export interface Clinic {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "equipment".
+ * via the `definition` "locations".
  */
-export interface Equipment {
+export interface Location {
+  id: number;
+  name: string;
+  /**
+   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   */
+  slug: string;
+  city: string;
+  festivals?: {
+    docs?: (number | Clinic)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "genres".
+ */
+export interface Genre {
   id: number;
   name: string;
   /**
@@ -294,7 +327,7 @@ export interface Equipment {
    */
   slug: string;
   description?: string | null;
-  rooms?: {
+  festivals?: {
     docs?: (number | Clinic)[];
     hasNextPage?: boolean;
     totalDocs?: number;
@@ -311,7 +344,7 @@ export interface TimeSlot {
   clinic: number | Clinic;
   startsAt: string;
   /**
-   * How many people can book this time slot.
+   * How many tickets this festival day has.
    */
   places: number;
   label?: string | null;
@@ -436,8 +469,12 @@ export interface PayloadLockedDocument {
         value: number | Booking;
       } | null)
     | ({
-        relationTo: 'equipment';
-        value: number | Equipment;
+        relationTo: 'genres';
+        value: number | Genre;
+      } | null)
+    | ({
+        relationTo: 'locations';
+        value: number | Location;
       } | null)
     | ({
         relationTo: 'throttle';
@@ -562,12 +599,14 @@ export interface PagesSelect<T extends boolean = true> {
 export interface ClinicsSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
-  day?: T;
   startTime?: T;
   endTime?: T;
   summary?: T;
-  equipment?: T;
-  capacity?: T;
+  startDate?: T;
+  endDate?: T;
+  price?: T;
+  location?: T;
+  genres?: T;
   timeSlots?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -602,13 +641,25 @@ export interface BookingsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "equipment_select".
+ * via the `definition` "genres_select".
  */
-export interface EquipmentSelect<T extends boolean = true> {
+export interface GenresSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
   description?: T;
-  rooms?: T;
+  festivals?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "locations_select".
+ */
+export interface LocationsSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  city?: T;
+  festivals?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -698,7 +749,7 @@ export interface SiteFact {
    */
   pricingRule: string;
   /**
-   * Where SoundGate is. Shown on the Contact page and on each festival page.
+   * Where SoundGate is. Shown on the Contact page.
    */
   place: string;
   /**

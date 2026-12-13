@@ -29,7 +29,7 @@ export const SiteFacts: GlobalConfig = {
       type: 'text',
       required: true,
       admin: {
-        description: 'Where SoundGate is. Shown on the Contact page and on each festival page.',
+        description: 'Where SoundGate is. Shown on the Contact page.',
       },
     },
     {

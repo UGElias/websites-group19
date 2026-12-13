@@ -50,7 +50,6 @@ async function create(payload: Payload): Promise<Fixture> {
     data: {
       name: 'Test repair clinic',
       slug: CLINIC_SLUG,
-      day: 'Saturday',
       startTime: '15:00',
       endTime: '17:00',
       summary: 'A test clinic for the browser checks. Bring your bicycle.',
