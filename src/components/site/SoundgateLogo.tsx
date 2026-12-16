@@ -3,7 +3,7 @@
 // GATE in mint.
 //
 // Why it is code and not a photo: it stays sharp at every size, needs no upload in /admin, and takes
-// its colours from the design tokens in src/app/(site)/globals.css (fill-mint, stroke-canvas, ...), so
+// its colours from the design tokens in src/app/(site)/globals.css (fill-mint, stroke-ink, ...), so
 // a colour changed there changes the logo too.
 
 // The bars of the sound meter, from left to right: how tall each one is and its colour class.
@@ -27,7 +27,7 @@ export function SoundgateLogo({ className = '' }: { className?: string }) {
   return (
     // role="img" with a label: a screen reader says "SoundGate logo" once, not every shape inside.
     <svg viewBox="0 0 400 300" role="img" aria-label="SoundGate logo" className={className}>
-      <rect width="400" height="300" className="fill-ink" />
+      <rect width="400" height="300" className="fill-canvas" />
 
       {/* The gate: two posts with a round arch on top. */}
       <path
@@ -35,7 +35,7 @@ export function SoundgateLogo({ className = '' }: { className?: string }) {
         fill="none"
         strokeWidth="14"
         strokeLinecap="round"
-        className="stroke-canvas"
+        className="stroke-ink"
       />
 
       {/* The sound meter inside the gate. */}
@@ -60,7 +60,7 @@ export function SoundgateLogo({ className = '' }: { className?: string }) {
         letterSpacing="3"
         className="font-heading font-black"
       >
-        <tspan className="fill-canvas">SOUND</tspan>
+        <tspan className="fill-ink">SOUND</tspan>
         <tspan className="fill-mint">GATE</tspan>
       </text>
     </svg>

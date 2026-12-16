@@ -15,12 +15,12 @@
  *       --font-heading: var(--font-fraunces), system-ui, serif;
  *
  * What the groups are for:
- * - Colour. The colours of the course "Building better websites": navy ink for text and frames, a white
- *   canvas, blue for links and the keyboard focus ring, and four bright accents (mint, purple, coral,
- *   yellow) with a lighter "tint" and an even lighter "wash" each. Text on a coloured background stays
- *   navy: the bright accents mark parts and states; they are never the colour of running text, because
- *   most of them are too light to read on white.
- * - States. success, warning, error and info each have a colour and a light background. A state is
+ * - Colour. A dark site, like a festival at night: a dark purple canvas, light ink for
+ *   text and frames, light blue for links and the keyboard focus ring, and four bright accents (mint,
+ *   purple, coral, yellow) with a dark "tint" and an even darker "wash" each. Text on a tint or a wash
+ *   stays light. The bright accents mark parts and states; they are never a background for text,
+ *   because light text is hard to read on them.
+ * - States. success, warning, error and info each have a colour and a dark background. A state is
  *   never shown by colour alone: there is always a word too ("Error", "Saved").
  * - Type. Hanken Grotesk (SIL Open Font Licence, free to share) for headings and text. The course
  *   itself uses GT Flexa and Atlas Grotesk, but those fonts are bought, and their licence does not
@@ -30,7 +30,7 @@
  *   window (clamp). --container-reading keeps lines of text short enough to read (about 68 letters).
  * - Space. Related things sit close together (--spacing-stack); separate groups get much more room
  *   (--spacing-section). --spacing-gutter is the room between the content and the edge of the window.
- * - Shape. Rounded corners, thin navy frames, and a SOLID coloured offset to the right and below a
+ * - Shape. Rounded corners, thin light frames, and a SOLID coloured offset to the right and below a
  *   framed item: never a blurred shadow.
  * - Focus. The blue ring around whatever the keyboard is on. It is never removed: people who use a
  *   keyboard need it to see where they are.
@@ -39,32 +39,39 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Colour: the course palette */
-  --color-ink: #001c54;
-  --color-ink-soft: #46597a;
-  --color-canvas: #ffffff;
-  --color-line: #cdd5e4;
-  --color-link: #0d51d7;
-  --color-focus: #0d51d7;
-  --color-blue-tint: #eaf0fd;
+  /* Colour */
+  --color-ink: #f5f0ff;
+  --color-ink-soft: #c6bbdf;
+  --color-canvas: #190b36;
+  --color-line: #4a3480;
+  --color-link: #b5c6ff;
+  --color-focus: #b5c6ff;
+  --color-blue-tint: #2b1c62;
 
   --color-mint: #33dfc8;
-  --color-mint-tint: #b5ebe4;
-  --color-mint-wash: #e4fbf8;
-  --color-purple: #705bfe;
-  --color-purple-tint: #ccc2ff;
-  --color-purple-wash: #f1eeff;
-  --color-coral: #ff6868;
-  --color-coral-tint: #ffb5b5;
-  --color-coral-wash: #fff0f0;
-  --color-yellow: #ffcf11;
-  --color-yellow-tint: #ffeeac;
-  --color-yellow-wash: #fff9df;
+  --color-mint-tint: #0f4a48;
+  --color-mint-wash: #1a3a55;
+  --color-purple: #7c5cff;
+  --color-purple-tint: #55349f;
+  --color-purple-wash: #341d70;
+  --color-coral: #ff4766;
+  --color-coral-tint: #7d1f45;
+  --color-coral-wash: #4a1540;
+  --color-yellow: #ffc531;
+  --color-yellow-tint: #5a4a10;
+  --color-yellow-wash: #423038;
+
+  /* The stage light of a festival at night: the panel at the top of a page and the glow behind it. */
+  --color-stage-red: #8f1446;
+  --color-stage-violet: #4a2bab;
+
+  /* The bar at the bottom of every page: dark blue, so it stands apart from the purple canvas. */
+  --color-footer: #060f2e;
 
   /* The site's signature colour: offsets behind framed items, the marker on the current page. */
   --color-brand: var(--color-mint);
 
-  /* States: a colour for marks, a light background for boxes. The text on them stays ink. */
+  /* States: a colour for marks, a dark background for boxes. The text on them stays ink. */
   --color-success: var(--color-mint);
   --color-success-wash: var(--color-mint-wash);
   --color-warning: var(--color-yellow);
@@ -109,6 +116,8 @@
   --radius-panel: 1.5rem;
   --frame-width: 2px;
   --offset-size: 6px;
+  /* How far down the page the stage lights in the background reach. */
+  --glow-height: 56rem;
 
   /* Focus */
   --focus-width: 3px;
@@ -140,12 +149,17 @@
   --color-ring: var(--color-focus);
 }
 
-/* A framed item: a thin navy frame, rounded corners and a solid offset (offset-mint, offset-purple...). */
+/* A framed item: a thin light frame, rounded corners and a solid offset (offset-mint, offset-purple...). */
 @utility framed {
   border: var(--frame-width) solid var(--color-ink);
   border-radius: var(--radius-frame);
   background-color: var(--color-canvas);
   box-shadow: var(--offset-size) var(--offset-size) 0 0 var(--offset-color, var(--color-brand));
+}
+
+/* The panel at the top of a page: red light on the left that fades into violet on the right. */
+@utility stage-light {
+  background-image: linear-gradient(100deg, var(--color-stage-red), var(--color-stage-violet));
 }
 
 /* The colour of a framed item's offset: offset-mint, offset-purple, offset-coral, offset-yellow... */
@@ -160,6 +174,8 @@
        a little room, so that thing is never hidden under the header. HeaderHeight.tsx measures the
        height; 5.5rem is a safe guess until it has. */
     scroll-padding-top: calc(var(--header-height, 5.5rem) + 1rem);
+    /* Tells the browser the site is dark, so its own parts (lists, date pickers, scrollbars) match. */
+    color-scheme: dark;
     color: var(--color-ink);
     background-color: var(--color-canvas);
     font-family: var(--font-body);
@@ -167,6 +183,13 @@
   }
 
   body {
+    /* Two soft stage lights at the top of the page, red and violet. They fade into the canvas, so the
+       text further down stays on a calm, plain background. */
+    background-image:
+      radial-gradient(ellipse at 10% 0%, color-mix(in srgb, var(--color-stage-red) 65%, transparent), transparent 60%),
+      radial-gradient(ellipse at 90% 0%, color-mix(in srgb, var(--color-stage-violet) 75%, transparent), transparent 65%);
+    background-size: 100% var(--glow-height);
+    background-repeat: no-repeat;
     font-size: var(--text-base);
     line-height: var(--text-base--line-height);
   }
