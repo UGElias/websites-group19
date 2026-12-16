@@ -122,6 +122,31 @@
   /* Focus */
   --focus-width: 3px;
   --focus-offset: 3px;
+
+  /* Movement: the small speaker on the home page (FloatingSpeaker). */
+  --animate-float: float 4s ease-in-out infinite;
+  --animate-beat: beat 0.6s ease-in-out infinite;
+  --animate-wave: wave 1.2s ease-out infinite;
+
+  @keyframes float {
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  @keyframes beat {
+    50% {
+      transform: scale(1.15);
+    }
+  }
+  @keyframes wave {
+    0%,
+    100% {
+      opacity: 0;
+    }
+    40% {
+      opacity: 1;
+    }
+  }
 }
 
 /*
