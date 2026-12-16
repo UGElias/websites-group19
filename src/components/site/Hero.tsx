@@ -15,9 +15,11 @@ type HeroProps = {
   text?: string | null
   actions?: ReactNode
   image?: { src: string; alt: string; width: number; height: number } | null
+  // A picture made in code, such as the logo. When it is given, it takes the place of the photo.
+  figure?: ReactNode
 }
 
-export function Hero({ title, text, actions, image }: HeroProps) {
+export function Hero({ title, text, actions, image, figure }: HeroProps) {
   return (
     <section className="grid items-center gap-block stage-light rounded-panel p-6 sm:p-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:p-14">
       <div className="grid gap-5">
@@ -26,7 +28,12 @@ export function Hero({ title, text, actions, image }: HeroProps) {
         {text && <p className="max-w-[46ch] text-lg">{text}</p>}
         {actions && <div className="mt-2 flex flex-wrap gap-3">{actions}</div>}
       </div>
-      {image && (
+      {figure ? (
+        // The same frame and offset as the photo, so the logo fits the course's look.
+        <div className="framed relative aspect-[4/3] overflow-hidden offset-purple [--offset-size:10px]">
+          {figure}
+        </div>
+      ) : image && (
         // The frame and its solid offset are the course's look for a featured picture.
         <div className="framed relative aspect-[4/3] overflow-hidden offset-yellow [--offset-size:10px]">
           <Image

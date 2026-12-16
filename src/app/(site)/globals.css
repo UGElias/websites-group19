@@ -169,6 +169,11 @@
 
 @layer base {
   html {
+    /* The header stays at the top of the window (Header.tsx). When the browser scrolls something into
+       view, for a Tab or a link to a part of a page, it keeps the header's height free at the top, plus
+       a little room, so that thing is never hidden under the header. HeaderHeight.tsx measures the
+       height; 5.5rem is a safe guess until it has. */
+    scroll-padding-top: calc(var(--header-height, 5.5rem) + 1rem);
     /* Tells the browser the site is dark, so its own parts (lists, date pickers, scrollbars) match. */
     color-scheme: dark;
     color: var(--color-ink);
