@@ -6,6 +6,7 @@
 // page's record and the media library in /admin; the actions from src/app/(site)/page.tsx.
 import Image from 'next/image'
 import type { ReactNode } from 'react'
+import { FloatingSpeaker } from './FloatingSpeaker'
 
 // W4: put your own name in this tagline
 const TAGLINE = 'Music festivals in Belgium · a site by the SoundGate team'
@@ -24,7 +25,10 @@ export function Hero({ title, text, actions, image, figure }: HeroProps) {
     <section className="grid items-center gap-block stage-light rounded-panel p-6 sm:p-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:p-14">
       <div className="grid gap-5">
         <p className="text-sm font-bold tracking-[0.08em] text-ink-soft uppercase">{TAGLINE}</p>
-        <h1 className="text-4xl">{title}</h1>
+        <div className="flex items-center gap-2 sm:gap-4">
+          <h1 className="min-w-0 text-4xl">{title}</h1>
+          <FloatingSpeaker className="w-20 shrink-0 sm:w-28" />
+        </div>
         {text && <p className="max-w-[46ch] text-lg">{text}</p>}
         {actions && <div className="mt-2 flex flex-wrap gap-3">{actions}</div>}
       </div>
