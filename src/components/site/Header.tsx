@@ -1,6 +1,8 @@
 // What this is: the top of every page. A "Skip to main content" link (keyboard users jump past the
 // menu straight to the page), the site's name, which always leads home, and the main menu (MainNav).
-// It does not stick to the top while scrolling, so it never covers what the user is reading.
+// It stays at the top of the window while the user scrolls (like frozen rows in a spreadsheet), so the
+// menu is always one click or a few Tabs away. HeaderHeight.tsx makes sure it never hides the item the
+// keyboard is on.
 //
 // What to change for your own site: the little music mark (any lucide-react icon:
 // https://lucide.dev/icons). The site's name is SITE_NAME in src/content/campus-cycle.ts; the menu's
@@ -14,6 +16,7 @@ import { Button } from '@/components/ui/button'
 import { SITE_NAME } from '@/content/campus-cycle'
 import { membersAreaOn, signedInMember } from '@/lib/membersArea'
 import config from '@/payload.config'
+import { HeaderHeight } from './HeaderHeight'
 import { MainNav } from './MainNav'
 
 /**
@@ -39,13 +42,17 @@ export async function Header() {
   return (
     <>
       {/* Hidden until a keyboard user presses Tab: then it is the first thing they reach. */}
+      {/* z-30: above the header, which itself sits above the page (z-20). */}
       <a
         href="#main"
-        className="sr-only z-10 rounded-control bg-ink font-bold text-canvas no-underline focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:px-4 focus:py-2"
+        className="sr-only z-30 rounded-control bg-ink font-bold text-canvas no-underline focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:px-4 focus:py-2"
       >
         Skip to main content
       </a>
-      <header className="border-b border-line">
+      {/* sticky top-0: the header stays at the top of the window while the page scrolls under it.
+          bg-canvas: a solid background, so the page does not show through it. z-20: above the page. */}
+      <header id="site-header" className="sticky top-0 z-20 border-b border-line bg-canvas">
+        <HeaderHeight headerId="site-header" />
         <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-8 gap-y-3 px-gutter py-4">
           <Link
             href="/"
