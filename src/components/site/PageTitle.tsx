@@ -1,5 +1,5 @@
 // What this is: the title at the top of an ordinary page (About, Contact, the clinic list...), in a
-// light coloured panel, with an optional sentence below it that says what the page is for and an
+// dark coloured panel, with an optional sentence below it that says what the page is for and an
 // optional picture on the right (below the text on phones). Every page has exactly one <h1>: this
 // one (the home page uses Hero instead).
 //
@@ -9,7 +9,7 @@ import Image from 'next/image'
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
-const TONES = { mint: 'bg-mint-wash', blue: 'bg-blue-tint', purple: 'bg-purple-wash', yellow: 'bg-yellow-wash' }
+const TONES = { stage: 'stage-light', blue: 'bg-blue-tint', yellow: 'bg-yellow-wash' }
 
 type PageTitleProps = {
   title: string
@@ -24,7 +24,7 @@ type PageTitleProps = {
   className?: string
 }
 
-export function PageTitle({ title, intro, tone = 'mint', image, imageAccent = 'coral', children, className }: PageTitleProps) {
+export function PageTitle({ title, intro, tone = 'stage', image, imageAccent = 'coral', children, className }: PageTitleProps) {
   return (
     <header
       className={cn(
