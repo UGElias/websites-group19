@@ -18,7 +18,7 @@ import { cn } from '@/lib/utils'
 const LINKS = [
   { href: '/', label: 'Home' },
   { href: '/festivals', label: 'Festivals' },
-  { href: '/opening-hours', label: 'Opening hours' },
+  { href: '/tickets-and-times', label: 'Tickets & Times' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ]

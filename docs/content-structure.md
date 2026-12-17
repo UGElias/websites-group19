@@ -131,7 +131,7 @@ users use, and give your reason where a choice was not obvious.
 
 </td></tr></table>
 
-- **The words in our main menu:** Home, Festivals, Opening hours, About, Contact. (Opening hours is still to be decided.)
+- **The words in our main menu:** Home, Festivals, Tickets & Times, About, Contact.
 - **Why users will understand these words:** "Festivals" names what the site is about; we dropped "Rooms", which came from the starter and did not fit a festival site.
 
 ## Each user task, step by step
