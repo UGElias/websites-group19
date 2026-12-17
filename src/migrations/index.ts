@@ -10,6 +10,7 @@ import * as migration_20261209_115624_equipment from './20261209_115624_equipmen
 import * as migration_20261209_121923_room_equipment from './20261209_121923_room_equipment';
 import * as migration_20261209_124705_group_size from './20261209_124705_group_size';
 import * as migration_20261213_150648_festival_model from './20261213_150648_festival_model';
+import * as migration_20261216_170848 from './20261216_170848';
 
 export const migrations = [
   {
@@ -70,6 +71,11 @@ export const migrations = [
   {
     up: migration_20261213_150648_festival_model.up,
     down: migration_20261213_150648_festival_model.down,
-    name: '20261213_150648_festival_model'
+    name: '20261213_150648_festival_model',
+  },
+  {
+    up: migration_20261216_170848.up,
+    down: migration_20261216_170848.down,
+    name: '20261216_170848'
   },
 ];

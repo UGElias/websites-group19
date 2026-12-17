@@ -55,7 +55,8 @@ export const Clinics: CollectionConfig = {
       type: 'textarea',
       required: true,
       admin: {
-        description: 'If your course gave you a personal code for warm-up 4, put it in this summary.',
+        description:
+          'If your course gave you a personal code for warm-up 4, put it in this summary.',
       },
     },
     // Add new festival fields here, above the time slots list, so they also show above it in /admin.
@@ -83,7 +84,8 @@ export const Clinics: CollectionConfig = {
       type: 'number',
       min: 0,
       admin: {
-        description: 'The price of a ticket for one festival day, in euros. Only shown: nobody pays on this site.',
+        description:
+          'The price of a ticket for one festival day, in euros. Only shown: nobody pays on this site.',
       },
     },
     // One-to-many: a festival takes place at one location; a location can host many festivals.
@@ -98,6 +100,12 @@ export const Clinics: CollectionConfig = {
       type: 'join',
       collection: 'timeSlots',
       on: 'clinic',
+    },
+    {
+      name: 'whatToBring',
+      type: 'array',
+      label: 'What to bring',
+      fields: [{ name: 'item', type: 'text', required: true }],
     },
   ],
 }
