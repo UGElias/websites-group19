@@ -15,7 +15,7 @@ export const findPage = cache(async (slug: string): Promise<Page | undefined> =>
 })
 
 // The browser tab's title and the search-result text, from the same record.
-export function pageMetadata(page: Pick<Page, 'title' | 'intro'> | undefined): Metadata {
+export function pageMetadata(page: Page | undefined): Metadata {
   if (!page) return {}
   return { title: page.title, description: page.intro ?? undefined }
 }

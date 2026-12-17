@@ -20,9 +20,6 @@ export default async function PlainPageRoute({ params }: Props) {
   // The home page's record is shown at "/", so "/home" would be a second copy of the same page. A
   // permanent redirect sends anyone who types or bookmarks /home to the one real address instead.
   if (slug === 'home') permanentRedirect('/')
-  // "Opening hours" became "Tickets & Times", with its own page file. Anyone with an old link or
-  // bookmark lands on the new address instead of a "not found" page.
-  if (slug === 'opening-hours') permanentRedirect('/tickets-and-times')
   const page = await findPage(slug)
   if (!page) notFound()
   return <PlainPage page={page} />

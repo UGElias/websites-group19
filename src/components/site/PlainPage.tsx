@@ -13,9 +13,7 @@ import { PageTitle } from './PageTitle'
 // The same inset as the title panel, so everything below the title lines up with it.
 const INSET = 'px-6 sm:px-10 lg:px-14'
 
-// Only the three fields it shows, so a page file can also pass a stand-in while its record does not
-// exist yet (Tickets & Times does that).
-export function PlainPage({ page, children }: { page: Pick<Page, 'title' | 'intro' | 'body'>; children?: ReactNode }) {
+export function PlainPage({ page, children }: { page: Page; children?: ReactNode }) {
   return (
     <article className="pb-6">
       <PageTitle title={page.title} intro={page.intro} />
