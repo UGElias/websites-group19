@@ -129,7 +129,9 @@ export default async function FestivalPage({ params }: Props) {
           aria-labelledby="facts"
           className="framed grid gap-4 p-6 offset-coral lg:col-start-2 lg:row-start-1"
         >
-          <h2 id="facts" className="text-xl">At a glance</h2>
+          <h2 id="facts" className="text-xl">
+            At a glance
+          </h2>
           <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2">
             <dt className="text-ink-soft">When</dt>
             <dd className="font-semibold">{formatWhen(festival)}</dd>
@@ -153,13 +155,29 @@ export default async function FestivalPage({ params }: Props) {
 
         <div className="grid content-start gap-block lg:col-start-1 lg:row-start-1">
           <section aria-labelledby="about" className="grid gap-3">
-            <h2 id="about" className="text-2xl">About the festival</h2>
+            <h2 id="about" className="text-2xl">
+              About the festival
+            </h2>
             <p className="max-w-(--container-reading)">{festival.summary}</p>
+            {festival.whatToBring && festival.whatToBring.length > 0 && (
+              <section aria-labelledby="what-to-bring" className="grid gap-3">
+                <h2 id="what-to-bring" className="text-2xl">
+                  What to bring
+                </h2>
+                <ul className="grid list-disc gap-1 pl-5">
+                  {festival.whatToBring.map((entry) => (
+                    <li key={entry.id ?? entry.item}>{entry.item}</li>
+                  ))}
+                </ul>
+              </section>
+            )}
             {/* The many-to-many seen from the festival: each genre leads to its own page, which lists
                 its festivals (the other side, src/app/(site)/genres/[slug]/page.tsx). */}
             {genres.length > 0 && (
               <section aria-labelledby="genres" className="grid gap-3">
-                <h2 id="genres" className="text-2xl">Genres</h2>
+                <h2 id="genres" className="text-2xl">
+                  Genres
+                </h2>
                 <ul className="grid gap-1">
                   {genres.map((genre) => (
                     <li key={genre.id}>
@@ -172,7 +190,9 @@ export default async function FestivalPage({ params }: Props) {
           </section>
 
           <section aria-labelledby="book" className="framed grid gap-5 p-5 offset-coral sm:p-8">
-            <h2 id="book" className="text-2xl">Book a ticket</h2>
+            <h2 id="book" className="text-2xl">
+              Book a ticket
+            </h2>
             {slots.length === 0 ? (
               <Notice tone="warning" label="No days yet">
                 <p>There are no festival days to book yet. Check back soon.</p>
