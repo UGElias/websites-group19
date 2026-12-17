@@ -292,6 +292,12 @@ export interface Clinic {
     hasNextPage?: boolean;
     totalDocs?: number;
   };
+  whatToBring?:
+    | {
+        item: string;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -608,6 +614,12 @@ export interface ClinicsSelect<T extends boolean = true> {
   location?: T;
   genres?: T;
   timeSlots?: T;
+  whatToBring?:
+    | T
+    | {
+        item?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
 }
