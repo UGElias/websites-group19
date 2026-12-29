@@ -451,7 +451,7 @@ export const dynamic = 'force-dynamic'
 
 // The page's picture, from the media library. To use another one, upload it in /admin and put its
 // file name here.
-const ROOMS_IMAGE = 'clinic-tools'
+const ROOMS_IMAGE = 'festival'
 
 export const metadata: Metadata = {
   title: 'Rooms',

@@ -26,7 +26,7 @@ export const dynamic = 'force-dynamic'
 
 // The festival's picture, from the media library. To use another one, upload it in /admin and put
 // its file name here.
-const FESTIVAL_IMAGE = 'clinic-tools'
+const FESTIVAL_IMAGE = 'festival'
 
 type Props = { params: Promise<{ slug: string }> }
 

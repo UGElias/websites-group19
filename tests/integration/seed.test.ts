@@ -99,13 +99,13 @@ describe('the Campus Cycle seed', () => {
     }
     expect(counts).toEqual({ pages: 4, media: 2, clinics: 0, timeSlots: 0, bookings: 0 })
     // The upload folder holds each image once: the second run uploaded nothing.
-    expect(readdirSync(uploadFolder(p)).sort()).toEqual(['clinic-tools.jpg', 'workshop-tools.jpg'])
+    expect(readdirSync(uploadFolder(p)).sort()).toEqual(['festival.jpg', 'workshop-tools.jpg'])
   })
 
   it('stores the images, each with its alt text', async () => {
     const p = await getTestPayload()
     await seed(p)
-    for (const filename of ['workshop-tools.jpg', 'clinic-tools.jpg']) {
+    for (const filename of ['workshop-tools.jpg', 'festival.jpg']) {
       const media = await p.find({ collection: 'media', where: { filename: { equals: filename } } })
       expect(media.docs, filename).toHaveLength(1)
       expect(media.docs[0].alt.length).toBeGreaterThan(20)
@@ -281,12 +281,12 @@ describe('the images are found by their base name', () => {
   it('media records deleted but files kept: re-added once as name-1.jpg, then found again, never doubled', async () => {
     const p = await getTestPayload()
     await seed(p)
-    // The records go, the files stay on disk: Payload then saves a new upload as clinic-tools-1.jpg.
+    // The records go, the files stay on disk: Payload then saves a new upload as festival-1.jpg.
     await resetCollections(['media'])
     expect((await seed(p)).created).toBe(2)
     const renamed = (await p.find({ collection: 'media', limit: 10 })).docs.map((media) => media.filename)
-    expect(renamed).toContain('clinic-tools-1.jpg')
-    // The next run finds clinic-tools-1.jpg as the clinic photo, and adds nothing.
+    expect(renamed).toContain('festival-1.jpg')
+    // The next run finds festival-1.jpg as the clinic photo, and adds nothing.
     expect(await seed(p)).toEqual({ created: 0, skipped: ALL_RECORDS })
     expect(await count(p, 'media')).toBe(2)
   })

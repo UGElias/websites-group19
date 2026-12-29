@@ -9,6 +9,6 @@ When you replace them with images for your own site, use photos you are allowed 
 | File | Shows | Original | Photographer | Licence |
 | --- | --- | --- | --- | --- |
 | `workshop-tools.jpg` | A workshop wall of bicycle tools | [Bicycle repair tools, Bicycle Kitchen, Los Angeles.jpg](https://commons.wikimedia.org/wiki/File:Bicycle_repair_tools,_Bicycle_Kitchen,_Los_Angeles.jpg) | Downtowngal | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| `clinic-tools.jpg` | Hand tools and a patch kit laid out | [BicycleRepairTools.JPG](https://commons.wikimedia.org/wiki/File:BicycleRepairTools.JPG) | Gengiskanhg | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| `festival.jpg` | Hand tools and a patch kit laid out | [BicycleRepairTools.JPG](https://commons.wikimedia.org/wiki/File:BicycleRepairTools.JPG) | Gengiskanhg | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 
 Retrieved on 4 October 2026 through the Wikimedia Commons API, which reported the licences above.

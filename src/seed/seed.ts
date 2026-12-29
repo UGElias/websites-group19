@@ -47,41 +47,25 @@ const IMAGES_FOLDER = fileURLToPath(new URL('./images/', import.meta.url))
 // The alt text describes each photo for people who cannot see it (a screen reader reads it out), so it
 // says what is in the picture, not just "a photo".
 const IMAGES = [
-  // The home page's picture.
   {
-    filename: 'workshop-tools.jpg',
-    alt: 'A workshop wall full of bicycle tools: spanners, pliers and other tools hanging above a workbench',
-  },
-  // The clinic page's picture: the clinic itself is not in the seed, but its photo is ready for it.
-  {
-    filename: 'clinic-tools.jpg',
-    alt: 'Bicycle repair tools laid out on a table: an adjustable spanner, two tyre levers, Allen keys, sockets, a screwdriver and a patch kit',
+    filename: 'festival.jpg',
+    alt: 'A group of people at a music festival, enjoying the performance',
   },
 ] as const
 
 // Most of these licences ask that wherever the photo is used, it names the photo, the photographer and
 // the licence, with links where that is possible. The about page ends with these lines (the same facts
 // as src/seed/images/SOURCES.md).
-const CC_BY_SA_3 = {
-  licence: 'CC BY-SA 3.0',
-  licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
-}
 const CC_BY_SA_4 = {
   licence: 'CC BY-SA 4.0',
   licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
 }
 const PHOTO_CREDITS = [
   {
-    title: 'Bicycle repair tools, Bicycle Kitchen, Los Angeles.jpg',
-    page: 'https://commons.wikimedia.org/wiki/File:Bicycle_repair_tools,_Bicycle_Kitchen,_Los_Angeles.jpg',
-    photographer: 'Downtowngal',
+    title: 'Festival.jpg',
+    page: 'https://commons.wikimedia.org/wiki/File:Hellfest2017_11.jpg',
+    photographer: 'Stephane Mahot',
     ...CC_BY_SA_4,
-  },
-  {
-    title: 'BicycleRepairTools.JPG',
-    page: 'https://commons.wikimedia.org/wiki/File:BicycleRepairTools.JPG',
-    photographer: 'Gengiskanhg',
-    ...CC_BY_SA_3,
   },
 ]
 
@@ -200,7 +184,7 @@ export const NO_BLOB_STORE_MESSAGE =
 export type SeedResult = { created: number; skipped: number }
 
 // Is `stored` the file `wanted`, perhaps under a number Payload added? When a file with the same name
-// is already in the upload folder, Payload saves the new one as clinic-tools-1.jpg (then -2, …),
+// is already in the upload folder, Payload saves the new one as festival-1.jpg (then -2, …),
 // and that is still the clinic photo.
 function sameImage(stored: string | null | undefined, wanted: string): boolean {
   if (!stored) return false
